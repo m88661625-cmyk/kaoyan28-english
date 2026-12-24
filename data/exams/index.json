@@ -1,0 +1,578 @@
+[
+  {
+    "id": "en1_2026",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2026,
+    "title": "2026年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2026年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "verified_ans_count": 45,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2026年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2026年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2026年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2026年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2026年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2026年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2026年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2025",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2025,
+    "title": "2025年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2025年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "verified_ans_count": 45,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2025年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2025年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2025年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2025年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2025年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2025年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2025年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2024",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2024,
+    "title": "2024年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2024年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "verified_ans_count": 45,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2024年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2024年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2024年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2024年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2024年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2024年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2024年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2023",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2023,
+    "title": "2023年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2023年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "verified_ans_count": 45,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2023年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2023年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2023年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2023年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2023年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2023年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2023年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2022",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2022,
+    "title": "2022年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2022年考研英语一真题.pdf",
+    "vocab_count": 90,
+    "verified_ans_count": 45,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2022年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2022年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2022年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2022年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2022年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2022年英语（一） 新题型 Part B",
+        "vocab_count": 0
+      },
+      {
+        "id": "translation",
+        "title": "2022年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2021",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2021,
+    "title": "2021年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2021年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "verified_ans_count": 45,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2021年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2021年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2021年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2021年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2021年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2021年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2021年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2026",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2026,
+    "title": "2026年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2026年考研英语二真题.pdf",
+    "vocab_count": 98,
+    "verified_ans_count": 45,
+    "has_cn": true,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "完形填空：自尊维护、个人化归因与“读心术”陷阱",
+        "vocab_count": 15
+      },
+      {
+        "id": "text1",
+        "title": "Text 1：英国公共图书馆的多元服务价值与闭馆危机",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "Text 2：员工向 AI 倾诉与工作依赖带来的企业机密泄露风险",
+        "vocab_count": 17
+      },
+      {
+        "id": "text3",
+        "title": "Text 3：意大利高铁频繁晚点背后的基础设施改造与运力瓶颈",
+        "vocab_count": 13
+      },
+      {
+        "id": "text4",
+        "title": "Text 4：芝加哥社区街头音乐节的成本飙升、捐款骤降与缩编自救",
+        "vocab_count": 15
+      },
+      {
+        "id": "partb",
+        "title": "Part B：全球森林生态修复中的本土种子瓶颈、大年结实与社区利益",
+        "vocab_count": 12
+      },
+      {
+        "id": "translation",
+        "title": "Translation：日常穿搭对心理、自我表达与自信心的影响",
+        "vocab_count": 10
+      }
+    ]
+  },
+  {
+    "id": "en2_2025",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2025,
+    "title": "2025年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2025年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "verified_ans_count": 45,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2025年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2025年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2025年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2025年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2025年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2025年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2025年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2024",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2024,
+    "title": "2024年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2024年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "verified_ans_count": 45,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2024年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2024年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2024年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2024年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2024年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2024年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2024年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2023",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2023,
+    "title": "2023年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2023年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "verified_ans_count": 45,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2023年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2023年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2023年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2023年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2023年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2023年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2023年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2022",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2022,
+    "title": "2022年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2022年考研英语二真题.pdf",
+    "vocab_count": 90,
+    "verified_ans_count": 45,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2022年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2022年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2022年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2022年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2022年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2022年英语（二） 新题型 Part B",
+        "vocab_count": 0
+      },
+      {
+        "id": "translation",
+        "title": "2022年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2021",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2021,
+    "title": "2021年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2021年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "verified_ans_count": 45,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2021年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2021年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2021年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2021年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2021年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2021年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2021年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  }
+]

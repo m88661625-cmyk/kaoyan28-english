@@ -1,4 +1,4 @@
-const CACHE = 'kaoyan28-v2';
+const CACHE = 'kaoyan28-v5';
 const CORE = ['./', './index.html', './manifest.json', './icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -14,10 +14,11 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Never intercept cross-origin requests (e.g. Youdao pronunciation audio) or media range requests
+  // Never intercept cross-origin requests (e.g. Youdao pronunciation audio or AI APIs) or media range requests
   if (url.origin !== self.location.origin || req.headers.has('range')) return;
   const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
-  if (isPage) {
+  const isExamJson = url.pathname.includes('/data/exams/') && url.pathname.endsWith('.json');
+  if (isPage || isExamJson) {
     // Network-first so updates show up immediately; fall back to cache offline
     e.respondWith(
       fetch(req).then(res => {
@@ -26,7 +27,7 @@ self.addEventListener('fetch', e => {
           caches.open(CACHE).then(c => c.put(req, clone));
         }
         return res;
-      }).catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+      }).catch(() => caches.match(req).then(r => r || (isPage ? caches.match('./index.html') : undefined)))
     );
     return;
   }
