@@ -297,7 +297,7 @@
     "pdf_path": "pdfs/en1/2020年考研英语一真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -346,7 +346,7 @@
     "pdf_path": "pdfs/en1/2019年考研英语一真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -395,7 +395,7 @@
     "pdf_path": "pdfs/en1/2018年考研英语一真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -444,7 +444,7 @@
     "pdf_path": "pdfs/en1/2017年考研英语一真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -493,7 +493,7 @@
     "pdf_path": "pdfs/en1/2016年考研英语一真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -542,7 +542,7 @@
     "pdf_path": "pdfs/en1/2015年考研英语一真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -591,7 +591,7 @@
     "pdf_path": "pdfs/en1/2014年考研英语一真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -640,7 +640,7 @@
     "pdf_path": "pdfs/en1/2013年考研英语一真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -689,7 +689,7 @@
     "pdf_path": "pdfs/en1/2012年考研英语一真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -738,7 +738,7 @@
     "pdf_path": "pdfs/en1/2011年考研英语一真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -787,7 +787,7 @@
     "pdf_path": "pdfs/en1/2010年考研英语一真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -836,7 +836,7 @@
     "pdf_path": "pdfs/en1/2009年考研英语真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -885,7 +885,7 @@
     "pdf_path": "pdfs/en1/2008年考研英语真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -934,7 +934,7 @@
     "pdf_path": "pdfs/en1/2007年考研英语真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -983,7 +983,7 @@
     "pdf_path": "pdfs/en1/2006年考研英语真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -1032,7 +1032,7 @@
     "pdf_path": "pdfs/en1/2005年考研英语真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -1081,7 +1081,7 @@
     "pdf_path": "pdfs/en1/2004年考研英语真题.pdf",
     "vocab_count": 90,
     "total_obj_count": 40,
-    "verified_ans_count": 0,
+    "verified_ans_count": 40,
     "has_cn": false,
     "passages": [
       {
@@ -1125,7 +1125,7 @@
     "pdf_path": "pdfs/en1/2003年考研英语真题.pdf",
     "vocab_count": 90,
     "total_obj_count": 40,
-    "verified_ans_count": 0,
+    "verified_ans_count": 40,
     "has_cn": false,
     "passages": [
       {
@@ -1169,7 +1169,7 @@
     "pdf_path": "pdfs/en1/2002年考研英语真题.pdf",
     "vocab_count": 90,
     "total_obj_count": 40,
-    "verified_ans_count": 0,
+    "verified_ans_count": 40,
     "has_cn": false,
     "passages": [
       {
@@ -1213,7 +1213,7 @@
     "pdf_path": "pdfs/en1/2001年考研英语真题.pdf",
     "vocab_count": 106,
     "total_obj_count": 40,
-    "verified_ans_count": 0,
+    "verified_ans_count": 40,
     "has_cn": false,
     "passages": [
       {
@@ -1262,7 +1262,7 @@
     "pdf_path": "pdfs/en1/2000年考研英语真题.pdf",
     "vocab_count": 106,
     "total_obj_count": 30,
-    "verified_ans_count": 0,
+    "verified_ans_count": 30,
     "has_cn": false,
     "passages": [
       {
@@ -1311,7 +1311,7 @@
     "pdf_path": "pdfs/en1/1999年考研英语真题.pdf",
     "vocab_count": 106,
     "total_obj_count": 30,
-    "verified_ans_count": 0,
+    "verified_ans_count": 30,
     "has_cn": false,
     "passages": [
       {
@@ -1360,7 +1360,7 @@
     "pdf_path": "pdfs/en1/1998年考研英语真题.pdf",
     "vocab_count": 106,
     "total_obj_count": 30,
-    "verified_ans_count": 0,
+    "verified_ans_count": 30,
     "has_cn": false,
     "passages": [
       {
@@ -1698,7 +1698,7 @@
     "pdf_path": "pdfs/en2/2020年考研英语二真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -1747,7 +1747,7 @@
     "pdf_path": "pdfs/en2/2019年考研英语二真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -1796,7 +1796,7 @@
     "pdf_path": "pdfs/en2/2018年考研英语二真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -1845,7 +1845,7 @@
     "pdf_path": "pdfs/en2/2017年考研英语二真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -1894,7 +1894,7 @@
     "pdf_path": "pdfs/en2/2016年考研英语二真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -1943,7 +1943,7 @@
     "pdf_path": "pdfs/en2/2015年考研英语二真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -1992,7 +1992,7 @@
     "pdf_path": "pdfs/en2/2014年考研英语二真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -2041,7 +2041,7 @@
     "pdf_path": "pdfs/en2/2013年考研英语二真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -2090,7 +2090,7 @@
     "pdf_path": "pdfs/en2/2012年考研英语二真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -2139,7 +2139,7 @@
     "pdf_path": "pdfs/en2/2011年考研英语二真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
@@ -2188,7 +2188,7 @@
     "pdf_path": "pdfs/en2/2010年考研英语二真题.pdf",
     "vocab_count": 104,
     "total_obj_count": 45,
-    "verified_ans_count": 0,
+    "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
       {
