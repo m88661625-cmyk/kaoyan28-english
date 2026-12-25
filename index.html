@@ -1190,10 +1190,12 @@
         <div id="passageMeta" style="font-size:12.5px;color:var(--muted);font-weight:600;"></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="icon-btn" id="toggleCnBtn">译 双语对照: 关</button>
+          <button class="icon-btn hidden" id="aiTranslatePassageBtn">🤖 AI 逐段译文</button>
           <button class="icon-btn hidden" id="toggleClozeBtn">🕳️ 完形挖空: 关</button>
           <button class="icon-btn" id="jumpPassageFlashBtn" style="background:var(--primary);color:#fff;border-color:var(--primary);">🎴 背本篇单词</button>
         </div>
       </div>
+      <div id="readerAiCfgBox" class="dc-ai-box hidden"></div>
     </div>
 
     <div class="card" id="passageReaderCard"></div>
@@ -1548,6 +1550,7 @@ let state = {
   sentQueue: [],     // sentences pushed from deconstructor to Daily 3
   dailySentState: {}, // sentId -> { status, nextDue, lastDate, myMain, myClause, aiGrade, std }
   dailySentLog: {},  // YYYY-MM-DD -> [sentId, ...]
+  passageCnCache: {}, // `${examId}_${passageId}` -> [cnPara1, cnPara2, ...]
   aiConfig: {
     baseUrl: "https://api.deepseek.com/v1",
     model: "deepseek-chat",
@@ -1572,6 +1575,7 @@ try {
   if (!Array.isArray(state.sentQueue)) state.sentQueue = [];
   if (!state.dailySentState || typeof state.dailySentState !== "object") state.dailySentState = {};
   if (!state.dailySentLog || typeof state.dailySentLog !== "object") state.dailySentLog = {};
+  if (!state.passageCnCache || typeof state.passageCnCache !== "object") state.passageCnCache = {};
   state.aiConfig = {
     baseUrl: (state.aiConfig && state.aiConfig.baseUrl) || "https://api.deepseek.com/v1",
     model: (state.aiConfig && state.aiConfig.model) || "deepseek-chat",
@@ -1963,20 +1967,29 @@ function renderPassage() {
   const pack = getReaderPack();
   const p = pack.passages[curPassageIdx] || pack.passages[0];
   const isCloze = p.id === "clozetest";
-  const hasCn = p.paragraphs.some(para => para.cn && para.cn.trim());
+  const cacheKey = `${curReaderExamId}_${p.id}`;
+  const cachedCn = (state.passageCnCache && Array.isArray(state.passageCnCache[cacheKey])) ? state.passageCnCache[cacheKey] : null;
+  const hasBuiltInCn = p.paragraphs.some(para => para.cn && para.cn.trim());
+  const hasCn = hasBuiltInCn || Boolean(cachedCn && cachedCn.some(x => x && String(x).trim()));
   document.getElementById("passageMeta").textContent = `${p.section} · 核心词 ${p.vocab_items.length} 个（点击文中彩色词弹出精析）`;
   const cnBtn = document.getElementById("toggleCnBtn");
   cnBtn.classList.toggle("hidden", !hasCn);
   cnBtn.textContent = `译 双语对照: ${state.showCn ? "开" : "关"}`;
+  const aiTrBtn = document.getElementById("aiTranslatePassageBtn");
+  if (aiTrBtn) {
+    aiTrBtn.classList.toggle("hidden", hasBuiltInCn);
+    aiTrBtn.textContent = cachedCn ? "🔄 重译本篇" : "🤖 AI 逐段译文";
+  }
   const clozeBtn = document.getElementById("toggleClozeBtn");
   clozeBtn.classList.toggle("hidden", !isCloze);
   clozeBtn.textContent = `🕳️ 完形挖空: ${state.clozeMask ? "开" : "关"}`;
 
   let htmlP = `<h2 style="margin:0 0 12px 0;font-size:17.5px;line-height:1.35;">${esc(p.title)}</h2>`;
-  p.paragraphs.forEach(para => {
+  p.paragraphs.forEach((para, idx) => {
     htmlP += `<p class="passage-p">${highlightParagraph(para.en, p.vocab_items, isCloze)}</p>`;
-    if (hasCn && state.showCn && para.cn) {
-      htmlP += `<div class="passage-cn">${esc(para.cn)}</div>`;
+    const cnText = (para.cn && para.cn.trim()) ? para.cn : (cachedCn && cachedCn[idx] ? String(cachedCn[idx]).trim() : "");
+    if (hasCn && state.showCn && cnText) {
+      htmlP += `<div class="passage-cn">${esc(cnText)}</div>`;
     }
   });
   document.getElementById("passageReaderCard").innerHTML = htmlP;
@@ -2005,6 +2018,43 @@ document.getElementById("toggleCnBtn").onclick = () => {
   state.showCn = !state.showCn;
   saveState();
   renderPassage();
+};
+document.getElementById("aiTranslatePassageBtn").onclick = async () => {
+  const pack = getReaderPack();
+  const p = pack.passages[curPassageIdx] || pack.passages[0];
+  if (!p || !Array.isArray(p.paragraphs) || !p.paragraphs.length) return;
+  if (!state.aiConfig || !state.aiConfig.apiKey) {
+    const cfgBox = document.getElementById("readerAiCfgBox");
+    if (cfgBox) { cfgBox.classList.remove("hidden"); renderInlineAiCfg("readerAiCfgBox"); }
+    toast("请先填写你自己的 API Key，即可一键生成并缓存本篇逐段译文");
+    return;
+  }
+  const btn = document.getElementById("aiTranslatePassageBtn");
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "⏳ 翻译中…";
+  try {
+    const cleanParas = p.paragraphs.map(x => String(x.en || "").replace(/\[\d+:\s*([^\]]+)\]/g, "$1").trim());
+    const sys = "你是资深考研英语翻译专家。请将以下英文段落逐段翻译为准确、流畅、贴合考研真题语境的简体中文。你必须只输出合法 JSON 对象，不要包含任何额外文字。";
+    const usr = `共有 ${cleanParas.length} 段，请按严格顺序返回 JSON（数组长度必须等于 ${cleanParas.length}）：\n{"translations":["第1段中文译文", "..."]}\n\n` +
+      cleanParas.map((t, i) => `P${i + 1}: ${t}`).join("\n\n");
+    const reply = await callByokAI(sys, usr, 0.2);
+    const parsed = extractJsonFromReply(reply);
+    if (!parsed || !Array.isArray(parsed.translations) || !parsed.translations.length) {
+      throw new Error("返回格式不符合预期，请重试");
+    }
+    const cacheKey = `${curReaderExamId}_${p.id}`;
+    state.passageCnCache[cacheKey] = parsed.translations.map(x => String(x || "").trim());
+    state.showCn = true;
+    saveState();
+    renderPassage();
+    toast("✅ 已生成并缓存本篇逐段译文！");
+  } catch (e) {
+    toast("翻译失败：" + e.message);
+  } finally {
+    btn.disabled = false;
+    if (btn.textContent === "⏳ 翻译中…") btn.textContent = orig;
+  }
 };
 document.getElementById("toggleClozeBtn").onclick = () => {
   state.clozeMask = !state.clozeMask;
@@ -3722,7 +3772,8 @@ function buildSyncPayload() {
     readingDeconstructs: state.readingDeconstructs,
     sentQueue: state.sentQueue,
     dailySentState: state.dailySentState,
-    dailySentLog: state.dailySentLog
+    dailySentLog: state.dailySentLog,
+    passageCnCache: state.passageCnCache
   };
 }
 
@@ -3805,6 +3856,14 @@ function mergeRemotePayload(obj) {
       const arr = Array.isArray(obj.dailySentLog[d]) ? obj.dailySentLog[d] : [];
       if (!Array.isArray(state.dailySentLog[d])) state.dailySentLog[d] = [];
       arr.forEach(sid => { if (sid && !state.dailySentLog[d].includes(sid)) state.dailySentLog[d].push(sid); });
+    });
+  }
+  if (obj.passageCnCache && typeof obj.passageCnCache === "object") {
+    if (!state.passageCnCache || typeof state.passageCnCache !== "object") state.passageCnCache = {};
+    Object.keys(obj.passageCnCache).forEach(k => {
+      if (!state.passageCnCache[k] && Array.isArray(obj.passageCnCache[k])) {
+        state.passageCnCache[k] = obj.passageCnCache[k];
+      }
     });
   }
 }
@@ -3974,6 +4033,7 @@ document.getElementById("resetProgressBtn").onclick = () => {
     state.sentQueue = [];
     state.dailySentState = {};
     state.dailySentLog = {};
+    state.passageCnCache = {};
     persistLocalOnly();
     syncSubAndPartSelectors(true);
     renderNotebook();
