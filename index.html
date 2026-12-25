@@ -1018,7 +1018,7 @@
         <span id="cloudSyncStatusBadge" style="font-size:12px;color:var(--muted);font-weight:600;">未配置</span>
       </div>
       <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
-        一次填写免费 Cloudflare Worker 地址和个人同步口令，背词进度、打卡日历、复习记录、考场草稿即<strong>全自动双向同步</strong>，并顺带启用免填 Key 的 AI 作文批改代理。
+        填写免费 Cloudflare Worker 地址和个人同步口令，背词进度、打卡日历、复习记录、考场草稿即<strong>全自动双向同步</strong>（仅同步进度，AI 批改请在考场各自填写自己的 API Key）。
       </div>
       <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:8px;">
         <input type="text" id="syncWorkerUrlInp" placeholder="Worker 地址，如 https://kaoyan28-sync.xxx.workers.dev">
@@ -1127,12 +1127,9 @@ let state = {
   wordSrs: {},       // key -> { firstDate, lastDate, nextReview, stage, wrong }
   examDrafts: {},    // examId -> { answers:{}, trans:{}, writeA:"", writeB:"", submitted:false, aiGrades:{} }
   aiConfig: {
-    mode: "direct",  // "direct" | "worker"
     baseUrl: "https://api.deepseek.com/v1",
     model: "deepseek-chat",
-    apiKey: "",
-    workerUrl: "",
-    passcode: ""
+    apiKey: ""
   },
   cloudSync: {
     workerUrl: "",
@@ -1149,14 +1146,11 @@ try {
   if (!state.dailyLogs || typeof state.dailyLogs !== "object") state.dailyLogs = {};
   if (!state.wordSrs || typeof state.wordSrs !== "object") state.wordSrs = {};
   if (!state.examDrafts || typeof state.examDrafts !== "object") state.examDrafts = {};
-  state.aiConfig = Object.assign({
-    mode: "direct",
-    baseUrl: "https://api.deepseek.com/v1",
-    model: "deepseek-chat",
-    apiKey: "",
-    workerUrl: "",
-    passcode: ""
-  }, state.aiConfig || {});
+  state.aiConfig = {
+    baseUrl: (state.aiConfig && state.aiConfig.baseUrl) || "https://api.deepseek.com/v1",
+    model: (state.aiConfig && state.aiConfig.model) || "deepseek-chat",
+    apiKey: (state.aiConfig && state.aiConfig.apiKey) || ""
+  };
   state.cloudSync = Object.assign({
     workerUrl: "",
     passcode: "",
@@ -2775,44 +2769,26 @@ function renderAiCfgBox() {
   const c = state.aiConfig;
   const box = document.getElementById("examAiCfgBox");
   box.innerHTML = `
-    <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">🤖 作文与翻译 AI 批改设置（仅保存在本机浏览器）</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-      <select id="aiModeSel" style="max-width:210px;">
-        <option value="direct" ${c.mode === "direct" ? "selected" : ""}>直连 OpenAI 兼容接口 (推荐DeepSeek)</option>
-        <option value="worker" ${c.mode === "worker" ? "selected" : ""}>Cloudflare Worker 代理 (免填Key)</option>
-      </select>
-    </div>
-    <div id="aiDirectFields" class="${c.mode === "worker" ? "hidden" : ""}" style="display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+    <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">🤖 作文与翻译 AI 批改设置（使用你自己的 API Key，仅保存在本机浏览器）</div>
+    <div style="display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
       <input type="text" id="aiBaseUrlInp" placeholder="API Base URL" value="${esc(c.baseUrl || "https://api.deepseek.com/v1")}">
       <input type="text" id="aiModelInp" placeholder="模型名" value="${esc(c.model || "deepseek-chat")}">
-      <input type="password" id="aiKeyInp" placeholder="API Key (sk-...)" value="${esc(c.apiKey || "")}">
-    </div>
-    <div id="aiWorkerFields" class="${c.mode === "worker" ? "" : "hidden"}" style="display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
-      <input type="text" id="aiWorkerUrlInp" placeholder="Worker URL (阶段三配置)" value="${esc(c.workerUrl || "")}">
-      <input type="password" id="aiPasscodeInp" placeholder="个人同步口令" value="${esc(c.passcode || "")}">
+      <input type="password" id="aiKeyInp" placeholder="填写你自己的 API Key (sk-...)" value="${esc(c.apiKey || "")}">
     </div>
     <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;">
       <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="saveAiConfig()">💾 保存设置</button>
-      <span style="font-size:11.5px;color:var(--muted);">支持 DeepSeek / 通义千问 / 硅基流动 / Gemini 兼容端点，不会上传到 GitHub。</span>
+      <span style="font-size:11.5px;color:var(--muted);">每位使用者自填自己的 Key，直连 DeepSeek / 通义千问 / 硅基流动 / Gemini 等 OpenAI 兼容接口，不经第三方服务器、不消耗站长额度。</span>
     </div>
   `;
-  document.getElementById("aiModeSel").onchange = e => {
-    const isW = e.target.value === "worker";
-    document.getElementById("aiDirectFields").classList.toggle("hidden", isW);
-    document.getElementById("aiWorkerFields").classList.toggle("hidden", !isW);
-  };
 }
 window.saveAiConfig = function() {
   state.aiConfig = {
-    mode: document.getElementById("aiModeSel").value,
     baseUrl: (document.getElementById("aiBaseUrlInp").value || "https://api.deepseek.com/v1").trim(),
     model: (document.getElementById("aiModelInp").value || "deepseek-chat").trim(),
-    apiKey: (document.getElementById("aiKeyInp").value || "").trim(),
-    workerUrl: (document.getElementById("aiWorkerUrlInp").value || "").trim(),
-    passcode: (document.getElementById("aiPasscodeInp").value || "").trim()
+    apiKey: (document.getElementById("aiKeyInp").value || "").trim()
   };
   saveState();
-  toast("✅ AI 批改设置已保存至本机");
+  toast("✅ AI 批改设置已保存至本机浏览器");
 };
 
 function getAllObjQuestions(paper) {
@@ -3004,40 +2980,27 @@ window.runAiGrade = async function(kind) {
   if (fbBox) { fbBox.classList.remove("hidden"); fbBox.textContent = "🤖 AI 批改中，请稍候…"; }
 
   try {
-    let reply = "";
-    if (cfg.mode === "worker") {
-      if (!cfg.workerUrl) throw new Error("请先在「⚙️ AI批改设置」填写 Worker URL");
-      const r = await fetch(cfg.workerUrl.replace(/\/$/, "") + "/api/grade", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Passcode": cfg.passcode || "" },
-        body: JSON.stringify({ prompt, content: userContent })
-      });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
-      reply = j.reply || j.text || JSON.stringify(j);
-    } else {
-      if (!cfg.apiKey) {
-        document.getElementById("examAiCfgBox").classList.remove("hidden");
-        renderAiCfgBox();
-        throw new Error("请先在「⚙️ AI批改设置」填写你的 DeepSeek 或其他 OpenAI 兼容 API Key");
-      }
-      const url = (cfg.baseUrl || "https://api.deepseek.com/v1").replace(/\/$/, "") + "/chat/completions";
-      const r = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.apiKey },
-        body: JSON.stringify({
-          model: cfg.model || "deepseek-chat",
-          messages: [
-            { role: "system", content: "你是资深考研英语阅卷老师，评分客观严格，讲解清晰可执行。" },
-            { role: "user", content: prompt + "\n\n---\n学生作答：\n" + userContent }
-          ],
-          temperature: 0.3
-        })
-      });
-      const j = await r.json();
-      if (!r.ok) throw new Error((j.error && j.error.message) || `HTTP ${r.status}`);
-      reply = j.choices?.[0]?.message?.content || "";
+    if (!cfg.apiKey) {
+      document.getElementById("examAiCfgBox").classList.remove("hidden");
+      renderAiCfgBox();
+      throw new Error("请先在「⚙️ AI批改设置」填写你自己的 API Key（支持 DeepSeek 或其他 OpenAI 兼容接口）");
     }
+    const url = (cfg.baseUrl || "https://api.deepseek.com/v1").replace(/\/$/, "") + "/chat/completions";
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.apiKey },
+      body: JSON.stringify({
+        model: cfg.model || "deepseek-chat",
+        messages: [
+          { role: "system", content: "你是资深考研英语阅卷老师，评分客观严格，讲解清晰可执行。" },
+          { role: "user", content: prompt + "\n\n---\n学生作答：\n" + userContent }
+        ],
+        temperature: 0.3
+      })
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error((j.error && j.error.message) || `HTTP ${r.status}`);
+    const reply = j.choices?.[0]?.message?.content || "";
     draft.aiGrades[kind] = reply;
     saveState();
     if (fbBox) fbBox.textContent = reply;
@@ -3380,8 +3343,7 @@ function updateCloudSyncUI(statusText) {
   }
   if (meta) {
     const t = state.cloudSync.lastSyncAt ? new Date(state.cloudSync.lastSyncAt).toLocaleString() : "尚未同步";
-    const aiMode = state.aiConfig.mode === "worker" ? "Worker 代理（免填Key）" : (state.aiConfig.apiKey ? "直连 API" : "未配置");
-    meta.textContent = `上次云同步：${t} · AI 批改模式：${aiMode}`;
+    meta.textContent = `上次云同步：${t} · 仅同步学习进度（AI 批改使用各自本机自填的 API Key）`;
   }
   const urlInp = document.getElementById("syncWorkerUrlInp");
   const pwInp = document.getElementById("syncPasscodeInp");
@@ -3449,7 +3411,7 @@ async function testCloudConnection() {
     const res = await fetch(url + "/api/health", { headers: { "X-Passcode": pw } });
     const j = await res.json();
     if (!res.ok || !j.ok) throw new Error(j.error || `HTTP ${res.status}`);
-    toast(`✅ 连接成功！KV:${j.hasKV ? "就绪" : "未绑定"} · AI:${j.hasLLM ? "就绪(" + j.model + ")" : "未配置Key"}`);
+    toast(`✅ 连接成功！KV:${j.hasKV ? "就绪" : "未绑定"}`);
   } catch (e) {
     toast("❌ 连接失败：" + e.message);
   }
@@ -3473,9 +3435,6 @@ document.getElementById("saveCloudSyncBtn").onclick = () => {
   state.cloudSync.workerUrl = url;
   state.cloudSync.passcode = pw;
   state.cloudSync.autoSync = auto;
-  state.aiConfig.workerUrl = url;
-  state.aiConfig.passcode = pw;
-  if (url && pw && !state.aiConfig.apiKey) state.aiConfig.mode = "worker";
   persistLocalOnly();
   updateCloudSyncUI();
   if (url && pw) syncNow({ silent: false });
