@@ -7,6 +7,7 @@
     "title": "2026年考研英语（一）真题",
     "pdf_path": "pdfs/en1/2026年考研英语一真题.pdf",
     "vocab_count": 104,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
@@ -55,6 +56,7 @@
     "title": "2025年考研英语（一）真题",
     "pdf_path": "pdfs/en1/2025年考研英语一真题.pdf",
     "vocab_count": 104,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
@@ -103,6 +105,7 @@
     "title": "2024年考研英语（一）真题",
     "pdf_path": "pdfs/en1/2024年考研英语一真题.pdf",
     "vocab_count": 104,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
@@ -151,6 +154,7 @@
     "title": "2023年考研英语（一）真题",
     "pdf_path": "pdfs/en1/2023年考研英语一真题.pdf",
     "vocab_count": 104,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
@@ -199,6 +203,7 @@
     "title": "2022年考研英语（一）真题",
     "pdf_path": "pdfs/en1/2022年考研英语一真题.pdf",
     "vocab_count": 90,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
@@ -228,11 +233,6 @@
         "vocab_count": 16
       },
       {
-        "id": "partb",
-        "title": "2022年英语（一） 新题型 Part B",
-        "vocab_count": 0
-      },
-      {
         "id": "translation",
         "title": "2022年英语（一） 翻译",
         "vocab_count": 12
@@ -247,6 +247,7 @@
     "title": "2021年考研英语（一）真题",
     "pdf_path": "pdfs/en1/2021年考研英语一真题.pdf",
     "vocab_count": 104,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
@@ -288,6 +289,1118 @@
     ]
   },
   {
+    "id": "en1_2020",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2020,
+    "title": "2020年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2020年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2020年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2020年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2020年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2020年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2020年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2020年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2020年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2019",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2019,
+    "title": "2019年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2019年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2019年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2019年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2019年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2019年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2019年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2019年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2019年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2018",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2018,
+    "title": "2018年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2018年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2018年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2018年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2018年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2018年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2018年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2018年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2018年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2017",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2017,
+    "title": "2017年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2017年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2017年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2017年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2017年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2017年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2017年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2017年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2017年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2016",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2016,
+    "title": "2016年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2016年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2016年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2016年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2016年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2016年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2016年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2016年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2016年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2015",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2015,
+    "title": "2015年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2015年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2015年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2015年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2015年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2015年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2015年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2015年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2015年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2014",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2014,
+    "title": "2014年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2014年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2014年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2014年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2014年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2014年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2014年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2014年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2014年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2013",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2013,
+    "title": "2013年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2013年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2013年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2013年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2013年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2013年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2013年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2013年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2013年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2012",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2012,
+    "title": "2012年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2012年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2012年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2012年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2012年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2012年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2012年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2012年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2012年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2011",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2011,
+    "title": "2011年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2011年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2011年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2011年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2011年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2011年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2011年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2011年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2011年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2010",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2010,
+    "title": "2010年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2010年考研英语一真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2010年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2010年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2010年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2010年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2010年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2010年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2010年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2009",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2009,
+    "title": "2009年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2009年考研英语真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2009年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2009年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2009年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2009年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2009年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2009年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2009年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2008",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2008,
+    "title": "2008年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2008年考研英语真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2008年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2008年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2008年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2008年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2008年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2008年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2008年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2007",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2007,
+    "title": "2007年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2007年考研英语真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2007年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2007年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2007年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2007年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2007年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2007年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2007年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2006",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2006,
+    "title": "2006年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2006年考研英语真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2006年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2006年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2006年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2006年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2006年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2006年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2006年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2005",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2005,
+    "title": "2005年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2005年考研英语真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2005年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2005年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2005年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2005年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2005年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2005年英语（一） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2005年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2004",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2004,
+    "title": "2004年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2004年考研英语真题.pdf",
+    "vocab_count": 90,
+    "total_obj_count": 40,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2004年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2004年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2004年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2004年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2004年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "translation",
+        "title": "2004年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2003",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2003,
+    "title": "2003年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2003年考研英语真题.pdf",
+    "vocab_count": 90,
+    "total_obj_count": 40,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2003年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2003年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2003年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2003年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2003年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "translation",
+        "title": "2003年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2002",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2002,
+    "title": "2002年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2002年考研英语真题.pdf",
+    "vocab_count": 90,
+    "total_obj_count": 40,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2002年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2002年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2002年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2002年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2002年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "translation",
+        "title": "2002年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2001",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2001,
+    "title": "2001年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2001年考研英语真题.pdf",
+    "vocab_count": 106,
+    "total_obj_count": 40,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2001年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2001年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2001年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2001年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2001年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "text5",
+        "title": "2001年英语（一） Text 5",
+        "vocab_count": 16
+      },
+      {
+        "id": "translation",
+        "title": "2001年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_2000",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 2000,
+    "title": "2000年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/2000年考研英语真题.pdf",
+    "vocab_count": 106,
+    "total_obj_count": 30,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2000年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2000年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2000年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2000年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2000年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "text5",
+        "title": "2000年英语（一） Text 5",
+        "vocab_count": 16
+      },
+      {
+        "id": "translation",
+        "title": "2000年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_1999",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 1999,
+    "title": "1999年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/1999年考研英语真题.pdf",
+    "vocab_count": 106,
+    "total_obj_count": 30,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "1999年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "1999年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "1999年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "1999年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "1999年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "text5",
+        "title": "1999年英语（一） Text 5",
+        "vocab_count": 16
+      },
+      {
+        "id": "translation",
+        "title": "1999年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en1_1998",
+    "exam": "en1",
+    "exam_label": "英语（一）",
+    "year": 1998,
+    "title": "1998年考研英语（一）真题",
+    "pdf_path": "pdfs/en1/1998年考研英语真题.pdf",
+    "vocab_count": 106,
+    "total_obj_count": 30,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "1998年英语（一） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "1998年英语（一） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "1998年英语（一） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "1998年英语（一） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "1998年英语（一） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "text5",
+        "title": "1998年英语（一） Text 5",
+        "vocab_count": 16
+      },
+      {
+        "id": "translation",
+        "title": "1998年英语（一） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
     "id": "en2_2026",
     "exam": "en2",
     "exam_label": "英语（二）",
@@ -295,6 +1408,7 @@
     "title": "2026年考研英语（二）真题",
     "pdf_path": "pdfs/en2/2026年考研英语二真题.pdf",
     "vocab_count": 98,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": true,
     "passages": [
@@ -343,6 +1457,7 @@
     "title": "2025年考研英语（二）真题",
     "pdf_path": "pdfs/en2/2025年考研英语二真题.pdf",
     "vocab_count": 104,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
@@ -391,6 +1506,7 @@
     "title": "2024年考研英语（二）真题",
     "pdf_path": "pdfs/en2/2024年考研英语二真题.pdf",
     "vocab_count": 104,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
@@ -439,6 +1555,7 @@
     "title": "2023年考研英语（二）真题",
     "pdf_path": "pdfs/en2/2023年考研英语二真题.pdf",
     "vocab_count": 104,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
@@ -487,6 +1604,7 @@
     "title": "2022年考研英语（二）真题",
     "pdf_path": "pdfs/en2/2022年考研英语二真题.pdf",
     "vocab_count": 90,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
@@ -516,11 +1634,6 @@
         "vocab_count": 16
       },
       {
-        "id": "partb",
-        "title": "2022年英语（二） 新题型 Part B",
-        "vocab_count": 0
-      },
-      {
         "id": "translation",
         "title": "2022年英语（二） 翻译",
         "vocab_count": 12
@@ -535,6 +1648,7 @@
     "title": "2021年考研英语（二）真题",
     "pdf_path": "pdfs/en2/2021年考研英语二真题.pdf",
     "vocab_count": 104,
+    "total_obj_count": 45,
     "verified_ans_count": 45,
     "has_cn": false,
     "passages": [
@@ -571,6 +1685,545 @@
       {
         "id": "translation",
         "title": "2021年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2020",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2020,
+    "title": "2020年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2020年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2020年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2020年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2020年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2020年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2020年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2020年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2020年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2019",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2019,
+    "title": "2019年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2019年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2019年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2019年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2019年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2019年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2019年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2019年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2019年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2018",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2018,
+    "title": "2018年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2018年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2018年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2018年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2018年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2018年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2018年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2018年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2018年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2017",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2017,
+    "title": "2017年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2017年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2017年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2017年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2017年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2017年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2017年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2017年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2017年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2016",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2016,
+    "title": "2016年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2016年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2016年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2016年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2016年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2016年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2016年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2016年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2016年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2015",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2015,
+    "title": "2015年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2015年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2015年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2015年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2015年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2015年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2015年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2015年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2015年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2014",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2014,
+    "title": "2014年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2014年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2014年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2014年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2014年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2014年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2014年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2014年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2014年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2013",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2013,
+    "title": "2013年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2013年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2013年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2013年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2013年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2013年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2013年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2013年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2013年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2012",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2012,
+    "title": "2012年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2012年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2012年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2012年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2012年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2012年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2012年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2012年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2012年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2011",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2011,
+    "title": "2011年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2011年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2011年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2011年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2011年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2011年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2011年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2011年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2011年英语（二） 翻译",
+        "vocab_count": 12
+      }
+    ]
+  },
+  {
+    "id": "en2_2010",
+    "exam": "en2",
+    "exam_label": "英语（二）",
+    "year": 2010,
+    "title": "2010年考研英语（二）真题",
+    "pdf_path": "pdfs/en2/2010年考研英语二真题.pdf",
+    "vocab_count": 104,
+    "total_obj_count": 45,
+    "verified_ans_count": 0,
+    "has_cn": false,
+    "passages": [
+      {
+        "id": "clozetest",
+        "title": "2010年英语（二） 完形填空",
+        "vocab_count": 14
+      },
+      {
+        "id": "text1",
+        "title": "2010年英语（二） Text 1",
+        "vocab_count": 16
+      },
+      {
+        "id": "text2",
+        "title": "2010年英语（二） Text 2",
+        "vocab_count": 16
+      },
+      {
+        "id": "text3",
+        "title": "2010年英语（二） Text 3",
+        "vocab_count": 16
+      },
+      {
+        "id": "text4",
+        "title": "2010年英语（二） Text 4",
+        "vocab_count": 16
+      },
+      {
+        "id": "partb",
+        "title": "2010年英语（二） 新题型 Part B",
+        "vocab_count": 14
+      },
+      {
+        "id": "translation",
+        "title": "2010年英语（二） 翻译",
         "vocab_count": 12
       }
     ]
