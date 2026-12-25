@@ -780,6 +780,313 @@
   }
   .stat-pill .num { font-size: 20px; font-weight: 800; color: var(--primary); }
   .stat-pill .lbl { font-size: 11.5px; color: var(--muted); }
+  /* Sub-mode segmented bar inside Reader tab */
+  .submode-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .submode-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    white-space: nowrap;
+  }
+  .submode-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+  /* Reading Deconstructor & Pitfall Archive */
+  .dc-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .dc-sec {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+  }
+  .dc-sec-title {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--primary);
+    margin: 0 0 9px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .dc-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 11px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .dc-item:last-child { margin-bottom: 0; }
+  .dc-item.is-wrong {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+  }
+  .dc-para-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+    margin-right: 6px;
+  }
+  .dc-logic-rel {
+    font-size: 11.5px;
+    color: var(--warn);
+    font-weight: 600;
+    margin-top: 3px;
+  }
+  .dc-skeleton {
+    background: var(--primary-bg);
+    border-left: 3px solid var(--primary);
+    padding: 6px 9px;
+    border-radius: 0 8px 8px 0;
+    margin: 6px 0;
+    font-size: 13px;
+  }
+  .dc-para-pair {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+    font-size: 12.5px;
+  }
+  .dc-para-chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+  }
+  .trap-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid rgba(185, 28, 28, 0.25);
+    white-space: nowrap;
+  }
+  .trap-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .trap-pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .trap-pill .cnt {
+    font-size: 11px;
+    opacity: 0.85;
+    font-weight: 800;
+  }
+  .trap-top3 {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--warn-bg);
+    border: 1px solid rgba(180, 83, 9, 0.25);
+    margin-bottom: 10px;
+    font-size: 12.5px;
+  }
+  .dc-archive-item {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin-bottom: 9px;
+    background: var(--surface);
+  }
+  .dc-archive-item:last-child { margin-bottom: 0; }
+  .dc-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .dc-textarea:focus { outline: none; border-color: var(--primary); }
+  .dc-ai-box {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  /* Daily 3 Sentences Check-in */
+  .sent-streak-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sent-dots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sent-dot {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .sent-dot.active {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-bg);
+  }
+  .sent-dot.done {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .sent-step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 15px;
+    box-shadow: var(--shadow);
+  }
+  .sent-en-box {
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 500;
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 12px 13px;
+    margin: 10px 0 12px 0;
+    color: var(--text);
+  }
+  .sent-textarea {
+    width: 100%;
+    min-height: 68px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .sent-textarea:focus { outline: none; border-color: var(--primary); }
+  .sent-score-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .sent-score-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .sent-score-pill .sc { font-size: 18px; font-weight: 800; color: var(--primary); }
+  .sent-score-pill .lb { font-size: 11px; color: var(--muted); }
+  .sent-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin: 10px 0;
+  }
+  @media (min-width: 720px) {
+    .sent-compare-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .sent-cmp-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 11px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .sent-cmp-col.std {
+    background: var(--primary-bg);
+    border-color: var(--primary-light);
+  }
+  .sent-critique {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--warn);
+    padding: 8px 11px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    margin: 8px 0;
+  }
+  .d3-rate-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .d3-done-banner {
+    background: var(--ok-bg);
+    border: 1px solid rgba(21, 128, 61, 0.3);
+    color: var(--ok);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-align: center;
+  }
   .hidden { display: none !important; }
   /* Redbook sentence reader */
   .hl-sub {
@@ -853,6 +1160,15 @@
 <main class="container">
   <!-- TAB 1: Past Exam Context Reader (2021-2026 EN1 & EN2) -->
   <section id="tab-en2read">
+    <div class="card" style="padding:8px 10px;margin-bottom:12px;">
+      <div class="submode-bar" id="readerSubmodeBar">
+        <button type="button" class="submode-btn active" data-rmode="read">📖 原文精读</button>
+        <button type="button" class="submode-btn" data-rmode="deconstruct">🧩 精读拆解器</button>
+        <button type="button" class="submode-btn" data-rmode="daily3">✍️ 每日3句</button>
+      </div>
+    </div>
+
+    <div id="readerModeRead">
     <div class="card" style="padding:12px 14px;">
       <div class="dir-row" style="margin-bottom:9px;">
         <select id="readerExamType" title="选择试卷类型" style="max-width:140px;">
@@ -889,6 +1205,108 @@
       </div>
       <div id="passageVocabList"></div>
     </div>
+    </div><!-- /readerModeRead -->
+
+    <!-- Submode 2: Reading Deconstructor + Pitfall Archive -->
+    <div id="readerModeDeconstruct" class="hidden">
+      <div class="card" style="padding:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <div style="font-weight:800;font-size:15.5px;">🧩 英语阅读「精读拆解器」</div>
+            <div style="font-size:12px;color:var(--muted);">一键导入真题或粘贴任意文章 → 生成「段落逻辑 + 长难句主干 + 5题定位与同义替换 + 干扰项套路归档」</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="icon-btn" id="dcDemoBtn">✨ 载入26英二Text1示范</button>
+            <button type="button" class="icon-btn" id="dcAiCfgToggleBtn">⚙️ AI设置</button>
+          </div>
+        </div>
+
+        <div class="dir-row" style="margin-bottom:9px;">
+          <select id="dcExamType" style="max-width:112px;">
+            <option value="en2" selected>📘 英语二</option>
+            <option value="en1">📙 英语一</option>
+          </select>
+          <select id="dcExamYear" style="max-width:105px;">
+            <option value="2026" selected>2026年</option>
+            <option value="2025">2025年</option>
+            <option value="2024">2024年</option>
+            <option value="2023">2023年</option>
+            <option value="2022">2022年</option>
+            <option value="2021">2021年</option>
+          </select>
+          <select id="dcPassageSel" style="max-width:110px;">
+            <option value="text1" selected>Text 1</option>
+            <option value="text2">Text 2</option>
+            <option value="text3">Text 3</option>
+            <option value="text4">Text 4</option>
+          </select>
+          <button type="button" class="icon-btn" id="dcImportExamBtn" style="background:var(--primary-bg);color:var(--primary);border-color:var(--primary-light);">📥 导入真题与考场作答</button>
+        </div>
+
+        <div style="display:grid;gap:8px;grid-template-columns:1fr;margin-bottom:8px;">
+          <input type="text" id="dcTitleInp" placeholder="篇目标题（例如：2026 英二 Text 1 英国公共图书馆）" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font-size:13.5px;">
+          <textarea id="dcTextInp" class="dc-textarea" placeholder="在此粘贴英文阅读原文 + 5道题目选项 + 你的答案（也可点上方按钮一键导入）..."></textarea>
+          <input type="text" id="dcWrongInp" placeholder="可选：填入你做错的题号，用逗号分隔（例如：22, 24）— 拆解时自动高亮错题" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font-size:12.5px;">
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="icon-btn" id="dcRunBtn" style="background:var(--primary);color:#fff;border-color:var(--primary);padding:9px 14px;font-weight:700;">🧩 AI 生成四栏精读拆解</button>
+          <span id="dcStatusTxt" style="font-size:12px;color:var(--muted);">使用你本机自填的 API Key（默认预填 DeepSeek）；无 Key 可先点「载入26英二Text1示范」体验。</span>
+        </div>
+
+        <div id="dcAiCfgBox" class="dc-ai-box hidden"></div>
+      </div>
+
+      <div class="card hidden" id="dcResultCard" style="padding:14px;"></div>
+
+      <div class="card" id="dcArchiveCard" style="padding:14px;">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div style="font-weight:800;font-size:15px;">🗂️ 我的阅读避坑库</div>
+          <input type="search" id="dcArchiveSearch" placeholder="🔍 搜标题/错题/套路..." style="width:170px;padding:6px 10px;font-size:12.5px;">
+        </div>
+        <div id="dcTop3Box"></div>
+        <div class="chip-row" id="dcTrapFilterRow" style="margin-bottom:10px;"></div>
+        <div id="dcArchiveList"></div>
+      </div>
+    </div><!-- /readerModeDeconstruct -->
+
+    <!-- Submode 3: Daily 3 Long Sentences Check-in -->
+    <div id="readerModeDaily3" class="hidden">
+      <div class="card" style="padding:14px;" id="d3HeaderCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <div style="font-weight:800;font-size:15.5px;">✍️ 长难句每日 3 句「先拆后改」</div>
+            <div style="font-size:12px;color:var(--muted);">先手写主干与从句再看解析/AI批改，强迫动脑告别“看懂假象”</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="d3SourceSel" style="padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:12.5px;">
+              <option value="auto" selected>🎯 智能推荐（待练+真题）</option>
+              <option value="en2_2026">2026 英语二</option>
+              <option value="en1_2026">2026 英语一</option>
+              <option value="en2_2025">2025 英语二</option>
+              <option value="en1_2025">2025 英语一</option>
+              <option value="queue">仅看拆解器推送/错句</option>
+            </select>
+            <button type="button" class="icon-btn" id="d3RefreshBtn">🔄 换一批</button>
+            <button type="button" class="icon-btn" id="d3AiCfgToggleBtn">⚙️ AI设置</button>
+          </div>
+        </div>
+        <div class="sent-streak-bar" id="d3StreakBar"></div>
+        <div id="d3AiCfgBox" class="dc-ai-box hidden"></div>
+      </div>
+
+      <div id="d3DoneBannerBox"></div>
+      <div class="sent-dots" id="d3DotsRow"></div>
+      <div id="d3WorkCard"></div>
+
+      <div class="card" style="padding:14px;margin-top:12px;" id="d3QueueCard">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div style="font-weight:700;font-size:14.5px;">📥 待练队列与历史错句</div>
+          <span id="d3QueueCount" style="font-size:12px;color:var(--muted);"></span>
+        </div>
+        <div id="d3QueueList"></div>
+      </div>
+    </div><!-- /readerModeDaily3 -->
   </section>
 
   <!-- TAB 2: Interactive Memorize (Flashcards / Mask List / Quiz) -->
@@ -1126,6 +1544,10 @@ let state = {
   dailyLogs: {},     // YYYY-MM-DD -> { newKeys:[], revKeys:[], hardKeys:[], goal:50 }
   wordSrs: {},       // key -> { firstDate, lastDate, nextReview, stage, wrong }
   examDrafts: {},    // examId -> { answers:{}, trans:{}, writeA:"", writeB:"", submitted:false, aiGrades:{} }
+  readingDeconstructs: [], // saved 4-panel reading deconstructions
+  sentQueue: [],     // sentences pushed from deconstructor to Daily 3
+  dailySentState: {}, // sentId -> { status, nextDue, lastDate, myMain, myClause, aiGrade, std }
+  dailySentLog: {},  // YYYY-MM-DD -> [sentId, ...]
   aiConfig: {
     baseUrl: "https://api.deepseek.com/v1",
     model: "deepseek-chat",
@@ -1146,6 +1568,10 @@ try {
   if (!state.dailyLogs || typeof state.dailyLogs !== "object") state.dailyLogs = {};
   if (!state.wordSrs || typeof state.wordSrs !== "object") state.wordSrs = {};
   if (!state.examDrafts || typeof state.examDrafts !== "object") state.examDrafts = {};
+  if (!Array.isArray(state.readingDeconstructs)) state.readingDeconstructs = [];
+  if (!Array.isArray(state.sentQueue)) state.sentQueue = [];
+  if (!state.dailySentState || typeof state.dailySentState !== "object") state.dailySentState = {};
+  if (!state.dailySentLog || typeof state.dailySentLog !== "object") state.dailySentLog = {};
   state.aiConfig = {
     baseUrl: (state.aiConfig && state.aiConfig.baseUrl) || "https://api.deepseek.com/v1",
     model: (state.aiConfig && state.aiConfig.model) || "deepseek-chat",
@@ -3267,7 +3693,11 @@ function buildSyncPayload() {
     srsEnabled: state.srsEnabled,
     dailyLogs: state.dailyLogs,
     wordSrs: state.wordSrs,
-    examDrafts: state.examDrafts
+    examDrafts: state.examDrafts,
+    readingDeconstructs: state.readingDeconstructs,
+    sentQueue: state.sentQueue,
+    dailySentState: state.dailySentState,
+    dailySentLog: state.dailySentLog
   };
 }
 
@@ -3316,6 +3746,40 @@ function mergeRemotePayload(obj) {
       if (String(inc.writeA || "").trim()) cur.writeA = inc.writeA;
       if (String(inc.writeB || "").trim()) cur.writeB = inc.writeB;
       if (inc.submitted) cur.submitted = true;
+    });
+  }
+  if (Array.isArray(obj.readingDeconstructs)) {
+    const map = {};
+    (state.readingDeconstructs || []).forEach(it => { if (it && it.id) map[it.id] = it; });
+    obj.readingDeconstructs.forEach(inc => {
+      if (!inc || !inc.id) return;
+      const cur = map[inc.id];
+      if (!cur || String(inc.createdAt || "") >= String(cur.createdAt || "")) map[inc.id] = inc;
+    });
+    state.readingDeconstructs = Object.values(map).sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+  }
+  if (Array.isArray(obj.sentQueue)) {
+    const qmap = {};
+    (state.sentQueue || []).forEach(it => { if (it && it.id) qmap[it.id] = it; });
+    obj.sentQueue.forEach(inc => {
+      if (!inc || !inc.id) return;
+      if (!qmap[inc.id]) qmap[inc.id] = inc;
+    });
+    state.sentQueue = Object.values(qmap);
+  }
+  if (obj.dailySentState && typeof obj.dailySentState === "object") {
+    Object.keys(obj.dailySentState).forEach(k => {
+      const inc = obj.dailySentState[k];
+      if (!inc || typeof inc !== "object") return;
+      const cur = state.dailySentState[k];
+      if (!cur || String(inc.lastDate || "") >= String(cur.lastDate || "")) state.dailySentState[k] = inc;
+    });
+  }
+  if (obj.dailySentLog && typeof obj.dailySentLog === "object") {
+    Object.keys(obj.dailySentLog).forEach(d => {
+      const arr = Array.isArray(obj.dailySentLog[d]) ? obj.dailySentLog[d] : [];
+      if (!Array.isArray(state.dailySentLog[d])) state.dailySentLog[d] = [];
+      arr.forEach(sid => { if (sid && !state.dailySentLog[d].includes(sid)) state.dailySentLog[d].push(sid); });
     });
   }
 }
@@ -3481,11 +3945,17 @@ document.getElementById("resetProgressBtn").onclick = () => {
     state.dailyLogs = {};
     state.wordSrs = {};
     state.examDrafts = {};
+    state.readingDeconstructs = [];
+    state.sentQueue = [];
+    state.dailySentState = {};
+    state.dailySentLog = {};
     persistLocalOnly();
     syncSubAndPartSelectors(true);
     renderNotebook();
     renderPassage();
     renderPlanUI();
+    if (typeof renderPitfallArchive === "function") renderPitfallArchive();
+    if (typeof renderDaily3All === "function") renderDaily3All();
   }
 };
 
@@ -3514,6 +3984,831 @@ function initShelf() {
   document.getElementById("shelfEn2Grid").innerHTML = PDF_CATALOG.en2.map(x => renderCard(x)).join("");
   document.getElementById("shelfEn1Grid").innerHTML = PDF_CATALOG.en1.map(x => renderCard(x)).join("");
 }
+
+// ================= READER SUB-MODES: DECONSTRUCTOR & DAILY 3 =================
+const TRAP_TYPES = ["偷换概念", "无中生有", "过度推断", "因果倒置", "答非所问", "绝对化表述", "张冠李戴", "正反混淆"];
+
+const DEMO_DECONSTRUCT_EN2_2026_T1 = {
+  id: "demo_en2_2026_text1",
+  title: "2026 英语（二）Text 1 · 英国公共图书馆的多元价值与危机",
+  examId: "en2_2026",
+  passageId: "text1",
+  createdAt: "2026-12-25T09:00:00.000Z",
+  wrongNums: [23],
+  paragraphs: [
+    { idx: 1, tag: "引入误区", summary: "抛出大众对图书馆的刻板印象：灰尘多、过时、好像都在倒闭。", logic: "先抑后扬，为第2段现实反转做铺垫" },
+    { idx: 2, tag: "现实反转", summary: "作者受文化部委托调研发现，英格兰图书馆数量是麦当劳门店的两倍多（2,892家）。", logic: "用客观调研数据反驳第1段偏见" },
+    { idx: 3, tag: "多元服务①", summary: "图书虽是核心，但馆内还提供就业咨询、语言课程、数字支持等多元服务。", logic: "具体阐释“a hive of activity”" },
+    { idx: 4, tag: "多元服务②", summary: "补充创业知识产权中心、驻场护士健康检查、免费借足球等案例。", logic: "与第3段并列，强化“功能多样”" },
+    { idx: 5, tag: "转折呼吁", summary: "全免费无门槛却常被忽视低估，受财政压力影响访客下降、运营艰难。", logic: "Yet 转折：从“服务价值”切入“现实困境”" },
+    { idx: 6, tag: "危机数据", summary: "2010年以来关闭数虽有争议（全英近800 / 英格兰230），但危机已很严峻。", logic: "用统计口径差异引出“哪怕230家也太多”" },
+    { idx: 7, tag: "结论建议", summary: "建议全国品牌宣传、一卡通用、儿童自动开通会员，呼吁公众多使用。", logic: "提出具体解决方案，首尾呼应" }
+  ],
+  sentences: [
+    {
+      en: "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday.",
+      skeleton: "The reality is startlingly different.",
+      clauses: "as 引导非限定性定从（修饰整句话）→ 内嵌 when 引导时间状从（commission sb. to do 熟词僻义：正式委托）→ published yesterday 过去分词作后置定语修饰 review。",
+      cn: "现实却惊人地不同——正如我在受文化部委托对英格兰公共图书馆开展独立调研（报告已于昨日发布）时所发现的那样。"
+    },
+    {
+      en: "There is an overall decline in visits and many are struggling as local authorities come under continued financial pressure.",
+      skeleton: "There is an overall decline and many are struggling.",
+      clauses: "and 连接两个并列主句 → as 引导原因状从（local authorities 地方政府；come under pressure 承受压力）。",
+      cn: "到访量总体呈下降趋势，随着地方政府承受持续的财政压力，许多图书馆正步履维艰。"
+    },
+    {
+      en: "The review recommends a national branding campaign to give libraries a stronger physical presence, the reintroduction of a scheme to enable members to use their card in any library in the country, and automatic memberships for children.",
+      skeleton: "The review recommends A, B, and C.",
+      clauses: "三个长并列宾语：A=branding campaign + to do 目的定语；B=reintroduction of a scheme + to enable... 不定式定语；C=automatic memberships for children。",
+      cn: "该调研报告建议开展全国品牌宣传活动以增强实体存在感，重新推出一卡在全国任意图书馆通用的计划，并为儿童自动开通会员资格。"
+    }
+  ],
+  questions: [
+    { num: 21, stem: "What was the author commissioned to do about English public libraries?", userAns: "D", correctAns: "D", isWrong: false, locate: "第2段：commissioned me to conduct an independent review of English public libraries", paraphrase: "conduct an independent review ↔ Look into their current situation（开展独立调研 ↔ 调查现状）" },
+    { num: 22, stem: "According to Paragraphs 3&4, the author finds that libraries ____", userAns: "C", correctAns: "C", isWrong: false, locate: "第3段：a multitude of other services are offered...（及第4段多个案例）", paraphrase: "a multitude of other services ↔ perform diversified functions（众多其他服务 ↔ 发挥多元功能）" },
+    { num: 23, stem: "It is implied in Paragraph 5 that libraries should ____", userAns: "D", correctAns: "A", isWrong: true, locate: "第5段：Yet still our libraries are often overlooked and underappreciated.", paraphrase: "overlooked and underappreciated（被忽视、低估）→ 反向推出应 be given greater attention（受到更多关注）" },
+    { num: 24, stem: "The statistics mentioned in Paragraph 6 show ____", userAns: "A", correctAns: "A", isWrong: false, locate: "第6段：closed since 2010... nearly 800 / record 230... 230 libraries too many.", paraphrase: "close 800/230 libraries ↔ the crisis faced by libraries（大量闭馆 ↔ 面临危机）" },
+    { num: 25, stem: "Which of the following is suggested for libraries in the last paragraph?", userAns: "C", correctAns: "C", isWrong: false, locate: "第7段：enable members to use their card in any library in the country", paraphrase: "use their card in any library ↔ Improving user convenience（全国通借通还 ↔ 提升便利性）" }
+  ],
+  traps: [
+    { qNum: 21, opt: "B", type: "无中生有", reason: "原文只说“开展独立调研”，未提及“制定扩建计划（expansions）”。" },
+    { qNum: 22, opt: "D", type: "绝对化表述", reason: "原文仅提到“年轻人可以免费借足球”，用 mostly 概括全部读者属于以偏概全。" },
+    { qNum: 23, opt: "D", type: "无中生有", reason: "第5段聚焦“被忽视与财政压力”，完全没有提及“升级设备（equipment upgraded）”。" },
+    { qNum: 23, opt: "B", type: "正反混淆", reason: "原文担忧到访量下降，绝不可能建议“施加更严的到访限制”。" },
+    { qNum: 24, opt: "D", type: "偷换概念", reason: "统计数字争论反映的是闭馆“危机”，而非图书馆自身的“缺陷（flaws）”。" },
+    { qNum: 25, opt: "D", type: "偷换概念", reason: "原文是“儿童自动开通会员（automatic）”，不是“终身会员（lifetime）”。" }
+  ]
+};
+
+let curReaderSubmode = "read";
+let curDcObj = null;
+let curDcTrapFilter = "ALL";
+let curD3Deck = [];
+let curD3Idx = 0;
+let curD3Revealed = false;
+let curD3AiGrade = null;
+
+function setReaderSubmode(mode) {
+  curReaderSubmode = mode;
+  document.querySelectorAll("#readerSubmodeBar .submode-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.rmode === mode);
+  });
+  document.getElementById("readerModeRead").classList.toggle("hidden", mode !== "read");
+  document.getElementById("readerModeDeconstruct").classList.toggle("hidden", mode !== "deconstruct");
+  document.getElementById("readerModeDaily3").classList.toggle("hidden", mode !== "daily3");
+  if (mode === "deconstruct") {
+    renderPitfallArchive();
+    if (curDcObj) renderDeconstructResult(curDcObj);
+  } else if (mode === "daily3") {
+    if (!curD3Deck.length) buildDaily3Deck(false);
+    else renderDaily3All();
+  }
+}
+document.querySelectorAll("#readerSubmodeBar .submode-btn").forEach(b => {
+  b.onclick = () => setReaderSubmode(b.dataset.rmode);
+});
+
+// Shared inline AI config panel (reuses state.aiConfig)
+function renderInlineAiCfg(boxId) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  const c = state.aiConfig || {};
+  box.innerHTML = `
+    <div style="font-weight:700;font-size:13px;margin-bottom:6px;">🤖 BYOK AI 接口设置（与真题考场共用，Key 仅存本机）</div>
+    <div style="display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));">
+      <input type="text" data-ai-f="baseUrl" placeholder="API Base URL" value="${esc(c.baseUrl || "https://api.deepseek.com/v1")}">
+      <input type="text" data-ai-f="model" placeholder="模型名" value="${esc(c.model || "deepseek-chat")}">
+      <input type="password" data-ai-f="apiKey" placeholder="填写 API Key (sk-...)" value="${esc(c.apiKey || "")}">
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:7px;flex-wrap:wrap;">
+      <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="saveInlineAiCfg('${boxId}')">💾 保存</button>
+      <span style="font-size:11.5px;color:var(--muted);">直连 DeepSeek / 通义千问 / 硅基流动 / Gemini 等 OpenAI 兼容接口</span>
+    </div>
+  `;
+}
+window.saveInlineAiCfg = function(boxId) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  state.aiConfig = {
+    baseUrl: (box.querySelector('[data-ai-f="baseUrl"]').value || "https://api.deepseek.com/v1").trim(),
+    model: (box.querySelector('[data-ai-f="model"]').value || "deepseek-chat").trim(),
+    apiKey: (box.querySelector('[data-ai-f="apiKey"]').value || "").trim()
+  };
+  saveState();
+  toast("✅ AI 设置已保存至本机浏览器");
+};
+function toggleInlineAiCfg(boxId) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  box.classList.toggle("hidden");
+  if (!box.classList.contains("hidden")) renderInlineAiCfg(boxId);
+}
+document.getElementById("dcAiCfgToggleBtn").onclick = () => toggleInlineAiCfg("dcAiCfgBox");
+document.getElementById("d3AiCfgToggleBtn").onclick = () => toggleInlineAiCfg("d3AiCfgBox");
+
+async function callByokAI(systemPrompt, userPrompt, temp) {
+  const cfg = state.aiConfig || {};
+  if (!cfg.apiKey) {
+    throw new Error("请先点击「⚙️ AI设置」填写你自己的 API Key（支持 DeepSeek 或其他 OpenAI 兼容接口）");
+  }
+  const url = (cfg.baseUrl || "https://api.deepseek.com/v1").replace(/\/+$/, "") + "/chat/completions";
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.apiKey },
+    body: JSON.stringify({
+      model: cfg.model || "deepseek-chat",
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt }
+      ],
+      temperature: typeof temp === "number" ? temp : 0.25
+    })
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error((j.error && j.error.message) || `HTTP ${r.status}`);
+  return j.choices?.[0]?.message?.content || "";
+}
+
+function extractJsonFromReply(raw) {
+  let s = String(raw || "").trim();
+  const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fence) s = fence[1].trim();
+  const first = s.indexOf("{");
+  const last = s.lastIndexOf("}");
+  if (first >= 0 && last > first) s = s.slice(first, last + 1);
+  return JSON.parse(s);
+}
+
+// ===== Deconstructor: Import / Run / Render / Archive =====
+function makeSentId(prefix, en) {
+  const clean = String(en || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 36);
+  let h = 0;
+  for (let i = 0; i < en.length; i++) h = ((h * 31) + en.charCodeAt(i)) | 0;
+  return `${prefix}_${clean}_${Math.abs(h) % 9999}`;
+}
+
+document.getElementById("dcDemoBtn").onclick = () => {
+  curDcObj = JSON.parse(JSON.stringify(DEMO_DECONSTRUCT_EN2_2026_T1));
+  document.getElementById("dcTitleInp").value = curDcObj.title;
+  document.getElementById("dcWrongInp").value = "23";
+  document.getElementById("dcStatusTxt").textContent = "✨ 已载入 2026 英二 Text 1 示范拆解（免 Key 体验）";
+  renderDeconstructResult(curDcObj);
+  toast("已载入示范拆解，可点「推入每日3句」或「保存至避坑库」体验");
+};
+
+document.getElementById("dcImportExamBtn").onclick = async () => {
+  const et = document.getElementById("dcExamType").value;
+  const yr = document.getElementById("dcExamYear").value;
+  const pid = document.getElementById("dcPassageSel").value;
+  const eid = `${et}_${yr}`;
+  try {
+    const pack = await loadExamPack(eid);
+    if (!pack) return;
+    const p = (pack.passages || []).find(x => x.id === pid);
+    const rq = (pack.exam_paper && Array.isArray(pack.exam_paper.reading))
+      ? pack.exam_paper.reading.find(x => x.id === pid)
+      : null;
+    if (!p && !rq) { toast("未找到该篇阅读数据"); return; }
+    const draft = getExamDraft(eid);
+    const paras = (p ? p.paragraphs.map(x => x.en) : (rq ? rq.paragraphs : [])) || [];
+    const lines = [];
+    lines.push(`【原文】`);
+    paras.forEach((t, i) => lines.push(`P${i + 1}: ${t}`));
+    const wrongNums = [];
+    if (rq && Array.isArray(rq.questions)) {
+      lines.push(`\n【题目与选项】`);
+      rq.questions.forEach(q => {
+        const ua = draft.answers && draft.answers[String(q.num)] ? draft.answers[String(q.num)] : "";
+        const ans = q.answer || "";
+        if (ua && ans && ua !== ans) wrongNums.push(q.num);
+        lines.push(`${q.num}. ${q.stem}`);
+        ["A", "B", "C", "D"].forEach(L => {
+          lines.push(`   ${L}. ${q.options?.[L] || ""}`);
+        });
+        lines.push(`   [标答: ${ans || "未知"}${ua ? ` | 我的作答: ${ua}` : ""}]`);
+      });
+    }
+    const label = et === "en2" ? "英语（二）" : "英语（一）";
+    document.getElementById("dcTitleInp").value = `${yr} ${label} ${pid.toUpperCase()}${(p && p.title) ? " · " + p.title.replace(/^Text\s*\d+[：:]\s*/i, "") : ""}`;
+    document.getElementById("dcTextInp").value = lines.join("\n");
+    document.getElementById("dcWrongInp").value = wrongNums.join(", ");
+    document.getElementById("dcStatusTxt").textContent = `📥 已导入 ${yr}${label} ${pid.toUpperCase()}${wrongNums.length ? `（检测到考场错题：${wrongNums.join(", ")}）` : ""}`;
+    toast("已导入原文、5题选项与考场作答记录！");
+  } catch (e) {
+    toast("导入失败：" + e.message);
+  }
+};
+
+document.getElementById("dcRunBtn").onclick = async () => {
+  const title = (document.getElementById("dcTitleInp").value || "自定义阅读精读拆解").trim();
+  const text = (document.getElementById("dcTextInp").value || "").trim();
+  const wrongRaw = (document.getElementById("dcWrongInp").value || "").trim();
+  const wrongNums = wrongRaw ? wrongRaw.split(/[,，\s]+/).map(x => parseInt(x, 10)).filter(n => !isNaN(n)) : [];
+  if (!text) { toast("请先粘贴文章/题目，或点上方「导入真题与考场作答」"); return; }
+
+  const statusEl = document.getElementById("dcStatusTxt");
+  const btn = document.getElementById("dcRunBtn");
+  btn.disabled = true;
+  statusEl.textContent = "🤖 AI 正在按四栏结构拆解中（约 10–20 秒）…";
+
+  const sys = "你是资深考研英语阅读名师。你必须只输出合法 JSON 对象，不要包含任何多余说明或 Markdown 代码块外的文字。干扰项套路 type 字段必须严格限定在以下 8 个值之一：" + TRAP_TYPES.join("、") + "。";
+  const usr = `请对下面这篇考研英语阅读材料（含原文、题目与可选的作答）进行结构化精读拆解，返回严格 JSON：
+{
+  "paragraphs": [{ "idx": 1, "tag": "2-4字功能标签如引入误区/转折反驳", "summary": "一句话概括", "logic": "与上下文逻辑关系" }],
+  "sentences": [{ "en": "原文关键长难句(3-5句)", "skeleton": "精简英文主干(S-V-O/P)", "clauses": "从句/非谓语/插入语及熟词僻义拆解", "cn": "自然中文译文" }],
+  "questions": [{ "num": 21, "stem": "题干", "userAns": "用户选项或空", "correctAns": "正确选项", "isWrong": false, "locate": "原文定位句", "paraphrase": "原文表达 ↔ 正确选项改写" }],
+  "traps": [{ "qNum": 21, "opt": "B", "type": "必须8选1", "reason": "简短点出干扰套路" }]
+}
+错题号提示：${wrongNums.length ? wrongNums.join(", ") : "未指定（若材料内标有我的作答≠标答请自动判定 isWrong=true）"}
+
+材料内容：
+${text.slice(0, 12000)}`;
+
+  try {
+    if (!state.aiConfig || !state.aiConfig.apiKey) {
+      document.getElementById("dcAiCfgBox").classList.remove("hidden");
+      renderInlineAiCfg("dcAiCfgBox");
+    }
+    const reply = await callByokAI(sys, usr, 0.2);
+    const data = extractJsonFromReply(reply);
+    const et = document.getElementById("dcExamType").value;
+    const yr = document.getElementById("dcExamYear").value;
+    const pid = document.getElementById("dcPassageSel").value;
+    curDcObj = {
+      id: `dc_${Date.now()}`,
+      title,
+      examId: `${et}_${yr}`,
+      passageId: pid,
+      createdAt: new Date().toISOString(),
+      wrongNums,
+      paragraphs: Array.isArray(data.paragraphs) ? data.paragraphs : [],
+      sentences: Array.isArray(data.sentences) ? data.sentences : [],
+      questions: Array.isArray(data.questions) ? data.questions.map(q => ({
+        ...q,
+        isWrong: Boolean(q.isWrong || wrongNums.includes(Number(q.num)))
+      })) : [],
+      traps: Array.isArray(data.traps) ? data.traps.map(t => ({
+        ...t,
+        type: TRAP_TYPES.includes(t.type) ? t.type : "偷换概念"
+      })) : []
+    };
+    statusEl.textContent = "✅ 四栏拆解完成！别忘了点击「💾 保存至避坑库」沉淀记录。";
+    renderDeconstructResult(curDcObj);
+    toast("✅ 精读拆解完成！");
+  } catch (e) {
+    statusEl.textContent = "❌ 拆解失败：" + e.message;
+    toast("拆解失败：" + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+function renderDeconstructResult(obj) {
+  const box = document.getElementById("dcResultCard");
+  if (!obj) { box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  const isSaved = (state.readingDeconstructs || []).some(x => x.id === obj.id);
+
+  const parasHtml = (obj.paragraphs || []).map(p => `
+    <div class="dc-item">
+      <div><span class="dc-para-tag">P${esc(p.idx)} · ${esc(p.tag || "")}</span>${esc(p.summary || "")}</div>
+      ${p.logic ? `<div class="dc-logic-rel">↳ 逻辑：${esc(p.logic)}</div>` : ""}
+    </div>`).join("") || `<div style="font-size:12.5px;color:var(--muted);">暂无段落逻辑数据</div>`;
+
+  const sentsHtml = (obj.sentences || []).map((s, idx) => `
+    <div class="dc-item">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;">
+        <div style="font-weight:600;">${idx + 1}. ${esc(s.en || "")}</div>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          <button type="button" class="icon-btn" style="padding:4px 8px;font-size:11.5px;" data-say="${esc(s.en || "")}" data-say-kind="sent">🔊 句</button>
+          <button type="button" class="icon-btn" style="padding:4px 8px;font-size:11.5px;" onclick="pushDcSentToDaily3(${idx})">➕ 每日3句</button>
+        </div>
+      </div>
+      <div class="dc-skeleton"><strong>主干：</strong>${esc(s.skeleton || "")}</div>
+      <div style="font-size:12.5px;color:var(--text);margin-top:4px;"><strong>拆解：</strong>${esc(s.clauses || "")}</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:3px;"><strong>参考译文：</strong>${esc(s.cn || "")}</div>
+    </div>`).join("") || `<div style="font-size:12.5px;color:var(--muted);">暂无长难句拆解</div>`;
+
+  const qsHtml = (obj.questions || []).map(q => `
+    <div class="dc-item ${q.isWrong ? "is-wrong" : ""}">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+        <div style="font-weight:700;">${esc(q.num)}. ${esc(q.stem || "")}</div>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          ${q.userAns ? `<span class="badge-sm ${q.isWrong ? "b-core" : ""}" style="${q.isWrong ? "" : "background:var(--ok-bg);color:var(--ok);"}">选 ${esc(q.userAns)}</span>` : ""}
+          ${q.correctAns ? `<span class="badge-sm" style="background:var(--primary-light);color:var(--primary);">答 ${esc(q.correctAns)}</span>` : ""}
+        </div>
+      </div>
+      ${q.locate ? `<div style="font-size:12.5px;margin-top:5px;"><strong>🎯 定位：</strong>${esc(q.locate)}</div>` : ""}
+      ${q.paraphrase ? `<div class="dc-para-pair"><strong>🔁 替换：</strong><span class="dc-para-chip">${esc(q.paraphrase)}</span></div>` : ""}
+    </div>`).join("") || `<div style="font-size:12.5px;color:var(--muted);">暂无题目定位数据</div>`;
+
+  const trapsHtml = (obj.traps || []).map(t => {
+    const isWrongQ = (obj.wrongNums || []).includes(Number(t.qNum)) ||
+      (obj.questions || []).some(q => Number(q.num) === Number(t.qNum) && q.isWrong);
+    return `<div class="dc-item ${isWrongQ ? "is-wrong" : ""}">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+        <strong>Q${esc(t.qNum)}${t.opt ? ` · ${esc(t.opt)}项` : ""}</strong>
+        <span class="trap-tag">⚠️ ${esc(t.type || "偷换概念")}</span>
+        ${isWrongQ ? `<span class="badge-sm b-core">我的错题</span>` : ""}
+      </div>
+      <div style="font-size:12.5px;">${esc(t.reason || "")}</div>
+    </div>`;
+  }).join("") || `<div style="font-size:12.5px;color:var(--muted);">暂无干扰项归档</div>`;
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <div style="font-weight:800;font-size:15.5px;">${esc(obj.title || "精读拆解结果")}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="saveCurDeconstruct()">${isSaved ? "✅ 已在避坑库（更新）" : "💾 保存至避坑库"}</button>
+        <button type="button" class="icon-btn" onclick="copyCurDeconstructMd()">📋 复制笔记</button>
+      </div>
+    </div>
+    <div class="dc-grid">
+      <div class="dc-sec">
+        <div class="dc-sec-title"><span>① 段落逻辑链（${(obj.paragraphs || []).length} 段）</span></div>
+        ${parasHtml}
+      </div>
+      <div class="dc-sec">
+        <div class="dc-sec-title"><span>② 长难句主干拆分（${(obj.sentences || []).length} 句）</span><span style="font-size:11.5px;color:var(--muted);font-weight:600;">可一键推入「每日3句」练习</span></div>
+        ${sentsHtml}
+      </div>
+      <div class="dc-sec">
+        <div class="dc-sec-title"><span>③ 5 题定位句与同义替换</span></div>
+        ${qsHtml}
+      </div>
+      <div class="dc-sec">
+        <div class="dc-sec-title"><span>④ 干扰项套路归档</span></div>
+        ${trapsHtml}
+      </div>
+    </div>
+  `;
+}
+
+window.saveCurDeconstruct = function() {
+  if (!curDcObj) return;
+  const arr = state.readingDeconstructs || [];
+  const idx = arr.findIndex(x => x.id === curDcObj.id);
+  const copy = JSON.parse(JSON.stringify(curDcObj));
+  copy.createdAt = new Date().toISOString();
+  if (idx >= 0) arr[idx] = copy;
+  else arr.unshift(copy);
+  state.readingDeconstructs = arr;
+  saveState();
+  renderDeconstructResult(curDcObj);
+  renderPitfallArchive();
+  toast("✅ 已保存至个人阅读避坑库（并触发云同步）");
+};
+
+window.pushDcSentToDaily3 = function(idx) {
+  if (!curDcObj || !curDcObj.sentences || !curDcObj.sentences[idx]) return;
+  const s = curDcObj.sentences[idx];
+  const id = makeSentId("q", s.en);
+  if (!state.sentQueue.some(x => x.id === id)) {
+    state.sentQueue.unshift({
+      id,
+      en: s.en,
+      source: curDcObj.title || "精读拆解器",
+      skeleton: s.skeleton || "",
+      clauses: s.clauses || "",
+      cn: s.cn || ""
+    });
+    saveState();
+    toast("➕ 已推入「每日3句」待练队列！");
+  } else {
+    toast("该句已在待练队列中");
+  }
+};
+
+window.copyCurDeconstructMd = function() {
+  if (!curDcObj) return;
+  const o = curDcObj;
+  const md = [
+    `# ${o.title}`,
+    `\n## ① 段落逻辑`,
+    ...(o.paragraphs || []).map(p => `- P${p.idx}【${p.tag}】${p.summary}（${p.logic || ""}）`),
+    `\n## ② 长难句主干`,
+    ...(o.sentences || []).map((s, i) => `${i + 1}. ${s.en}\n   - 主干：${s.skeleton}\n   - 拆解：${s.clauses}\n   - 译文：${s.cn}`),
+    `\n## ③ 定位句与同义替换`,
+    ...(o.questions || []).map(q => `- Q${q.num} [${q.isWrong ? "错" : "对"} 选${q.userAns || "-"}/答${q.correctAns || "-"}] ${q.locate} | ${q.paraphrase}`),
+    `\n## ④ 干扰项套路`,
+    ...(o.traps || []).map(t => `- Q${t.qNum}-${t.opt} 【${t.type}】${t.reason}`)
+  ].join("\n");
+  if (navigator.clipboard) navigator.clipboard.writeText(md).then(() => toast("📋 Markdown 精读笔记已复制")).catch(() => toast("复制失败"));
+  else toast("当前环境不支持一键复制");
+};
+
+function renderPitfallArchive() {
+  const arr = state.readingDeconstructs || [];
+  const counts = {};
+  TRAP_TYPES.forEach(t => counts[t] = 0);
+  arr.forEach(dc => {
+    (dc.traps || []).forEach(tr => {
+      const tp = TRAP_TYPES.includes(tr.type) ? tr.type : "偷换概念";
+      counts[tp] = (counts[tp] || 0) + 1;
+    });
+  });
+  const sorted = Object.entries(counts).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]);
+  const top3Box = document.getElementById("dcTop3Box");
+  if (sorted.length) {
+    top3Box.innerHTML = `<div class="trap-top3"><strong>🔥 个人高频踩坑 Top 3：</strong>${sorted.slice(0, 3).map(([t, c]) => `<span class="trap-tag">${esc(t)} × ${c}</span>`).join("")}</div>`;
+  } else {
+    top3Box.innerHTML = `<div class="trap-top3" style="background:var(--surface-2);border-color:var(--border);color:var(--muted);">尚未归档干扰项套路：先点「载入26英二Text1示范」或生成一篇拆解后保存，这里会自动统计你的头号踩坑点。</div>`;
+  }
+
+  const filterRow = document.getElementById("dcTrapFilterRow");
+  filterRow.innerHTML = `<button type="button" class="trap-pill ${curDcTrapFilter === "ALL" ? "active" : ""}" onclick="setDcTrapFilter('ALL')">全部 <span class="cnt">${arr.length}</span></button>` +
+    TRAP_TYPES.map(t => `<button type="button" class="trap-pill ${curDcTrapFilter === t ? "active" : ""}" onclick="setDcTrapFilter('${t}')">${esc(t)} <span class="cnt">${counts[t] || 0}</span></button>`).join("");
+
+  const q = (document.getElementById("dcArchiveSearch").value || "").trim().toLowerCase();
+  const filtered = arr.filter(dc => {
+    const matchTrap = curDcTrapFilter === "ALL" || (dc.traps || []).some(t => t.type === curDcTrapFilter);
+    if (!matchTrap) return false;
+    if (!q) return true;
+    return JSON.stringify(dc).toLowerCase().includes(q);
+  });
+  const listEl = document.getElementById("dcArchiveList");
+  if (!filtered.length) {
+    listEl.innerHTML = `<div style="font-size:13px;color:var(--muted);padding:12px 0;text-align:center;">暂无匹配的避坑记录</div>`;
+    return;
+  }
+  listEl.innerHTML = filtered.map(dc => {
+    const trapSet = [...new Set((dc.traps || []).map(t => t.type))];
+    const dateStr = dc.createdAt ? new Date(dc.createdAt).toLocaleDateString() : "";
+    return `<div class="dc-archive-item">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:700;font-size:14px;">${esc(dc.title || "未命名")}</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(dateStr)} · ${(dc.sentences || []).length}句长难句 · ${(dc.traps || []).length}个干扰项</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="icon-btn" style="padding:4px 9px;font-size:12px;" onclick="loadDeconstructById('${esc(dc.id)}')">查看</button>
+          <button type="button" class="icon-btn" style="padding:4px 9px;font-size:12px;color:var(--accent);" onclick="deleteDeconstructById('${esc(dc.id)}')">删除</button>
+        </div>
+      </div>
+      ${trapSet.length ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;">${trapSet.map(t => `<span class="trap-tag">${esc(t)}</span>`).join("")}</div>` : ""}
+    </div>`;
+  }).join("");
+}
+
+window.setDcTrapFilter = function(t) {
+  curDcTrapFilter = t;
+  renderPitfallArchive();
+};
+window.loadDeconstructById = function(id) {
+  const found = (state.readingDeconstructs || []).find(x => x.id === id);
+  if (!found) return;
+  curDcObj = found;
+  renderDeconstructResult(curDcObj);
+  document.getElementById("dcResultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+window.deleteDeconstructById = function(id) {
+  if (!confirm("确定从避坑库删除这条精读记录？")) return;
+  state.readingDeconstructs = (state.readingDeconstructs || []).filter(x => x.id !== id);
+  saveState();
+  renderPitfallArchive();
+  if (curDcObj && curDcObj.id === id) renderDeconstructResult(curDcObj);
+};
+document.getElementById("dcArchiveSearch").oninput = () => renderPitfallArchive();
+
+// ===== Daily 3 Long Sentences Check-in =====
+function extractCandidateSentences(pack) {
+  if (!pack || !Array.isArray(pack.passages)) return [];
+  const label = (pack.meta && pack.meta.year) ? `${pack.meta.year}${pack.meta.exam === "en2" ? "英二" : "英一"}` : "真题";
+  const out = [];
+  const demoMap = {};
+  DEMO_DECONSTRUCT_EN2_2026_T1.sentences.forEach(s => { demoMap[s.en.trim()] = s; });
+
+  pack.passages.forEach(p => {
+    const pName = p.id === "clozetest" ? "完形" : (p.id.replace(/^text/i, "Text ") || p.id);
+    (p.paragraphs || []).forEach(para => {
+      const cleaned = String(para.en || "").replace(/\[\d+:\s*([^\]]+)\]/g, "$1").replace(/\s+/g, " ").trim();
+      const sents = cleaned.match(/[^.!?]+[.!?]+/g) || [cleaned];
+      sents.forEach(raw => {
+        const s = raw.trim();
+        const words = s.split(/\s+/).filter(Boolean);
+        if (words.length < 22 || words.length > 75) return;
+        let score = 0;
+        const hits = s.match(/\b(which|that|who|whom|whose|where|when|although|though|whereas|while|because|whether|unless|since|despite)\b/gi);
+        score += (hits ? hits.length * 2 : 0);
+        if (/[—–:;]/.test(s)) score += 2;
+        if ((s.match(/,/g) || []).length >= 2) score += 2;
+        if (/\b\w+ing\b/.test(s)) score += 1;
+        const id = makeSentId(pack.meta ? pack.meta.id : "ex", s);
+        const preset = demoMap[s] || null;
+        out.push({
+          id,
+          en: s,
+          source: `${label} ${pName}`,
+          score: score + (preset ? 4 : 0),
+          skeleton: preset ? preset.skeleton : "",
+          clauses: preset ? preset.clauses : "",
+          cn: preset ? preset.cn : (para.cn || "")
+        });
+      });
+    });
+  });
+  return out.sort((a, b) => b.score - a.score);
+}
+
+function computeD3Streak() {
+  let streak = 0;
+  let d = localDateStr();
+  for (let i = 0; i < 365; i++) {
+    const done = Array.isArray(state.dailySentLog[d]) ? state.dailySentLog[d].length : 0;
+    if (done >= 3) {
+      streak++;
+      d = addDaysStr(d, -1);
+    } else if (i === 0) {
+      d = addDaysStr(d, -1);
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+async function buildDaily3Deck(forceShuffle) {
+  const src = document.getElementById("d3SourceSel").value;
+  const today = localDateStr();
+  const stMap = state.dailySentState || {};
+  const usedIds = new Set();
+  const deck = [];
+
+  const pushUnique = (item) => {
+    if (!item || !item.id || usedIds.has(item.id)) return;
+    if (deck.length >= 3) return;
+    usedIds.add(item.id);
+    deck.push(item);
+  };
+
+  if (src === "auto" || src === "queue") {
+    // 1. Due review sentences
+    Object.entries(stMap).forEach(([id, rec]) => {
+      if (rec && rec.status !== "mastered" && rec.nextDue && rec.nextDue <= today && rec.en) {
+        pushUnique({ id, en: rec.en, source: rec.source || "到期回炉", skeleton: rec.std?.skeleton || "", clauses: rec.std?.clauses || "", cn: rec.std?.cn || "", badge: "🔁 到期回炉" });
+      }
+    });
+    // 2. Pushed queue from deconstructor
+    (state.sentQueue || []).forEach(it => {
+      const rec = stMap[it.id];
+      if (!forceShuffle && rec && rec.status === "mastered") return;
+      pushUnique({ ...it, badge: "📌 拆解器推送" });
+    });
+  }
+
+  // 3. Candidates from selected/loaded exam pack
+  if (deck.length < 3 && src !== "queue") {
+    const targetEid = src === "auto" ? "en2_2026" : src;
+    let pack = EXAM_CACHE[targetEid];
+    if (!pack && targetEid !== "en2_2026") {
+      try { pack = await loadExamPack(targetEid); } catch (e) {}
+    }
+    if (!pack) pack = EXAM_CACHE["en2_2026"];
+    let cands = extractCandidateSentences(pack);
+    if (forceShuffle) cands = cands.slice().sort(() => Math.random() - 0.5);
+    cands.forEach(c => {
+      if (stMap[c.id] && stMap[c.id].status === "mastered" && !forceShuffle) return;
+      pushUnique({ ...c, badge: c.skeleton ? "✨ 含精编解析" : "真题长难句" });
+    });
+  }
+
+  curD3Deck = deck;
+  curD3Idx = 0;
+  curD3Revealed = false;
+  curD3AiGrade = null;
+  renderDaily3All();
+}
+
+document.getElementById("d3SourceSel").onchange = () => buildDaily3Deck(false);
+document.getElementById("d3RefreshBtn").onclick = () => buildDaily3Deck(true);
+
+function renderDaily3All() {
+  const today = localDateStr();
+  const todayDone = Array.isArray(state.dailySentLog[today]) ? state.dailySentLog[today] : [];
+  const masteredCnt = Object.values(state.dailySentState || {}).filter(x => x && x.status === "mastered").length;
+  const streak = computeD3Streak();
+
+  document.getElementById("d3StreakBar").innerHTML = `
+    <div class="stat-pill"><div class="num">${Math.min(todayDone.length, 3)}/3</div><div class="lbl">今日完成</div></div>
+    <div class="stat-pill"><div class="num">${streak}天</div><div class="lbl">连续打卡</div></div>
+    <div class="stat-pill"><div class="num">${masteredCnt}</div><div class="lbl">累计掌握</div></div>
+  `;
+
+  document.getElementById("d3DoneBannerBox").innerHTML = todayDone.length >= 3
+    ? `<div class="d3-done-banner">🎉 今日长难句 3 句「先拆后改」打卡已完成！继续保持手感，也可以点「🔄 换一批」加练。</div>`
+    : "";
+
+  document.getElementById("d3DotsRow").innerHTML = [0, 1, 2].map(i => {
+    const item = curD3Deck[i];
+    if (!item) return `<div class="sent-dot" style="opacity:0.45;">句 ${i + 1} · 空</div>`;
+    const isDone = todayDone.includes(item.id);
+    return `<button type="button" class="sent-dot ${i === curD3Idx ? "active" : ""} ${isDone ? "done" : ""}" onclick="selectD3Idx(${i})">${isDone ? "✅" : (i + 1)} 句${i + 1}${isDone ? " 已打卡" : ""}</button>`;
+  }).join("");
+
+  const card = document.getElementById("d3WorkCard");
+  const item = curD3Deck[curD3Idx];
+  if (!item) {
+    card.innerHTML = `<div class="sent-step-card" style="text-align:center;color:var(--muted);padding:26px;">暂无待练句子，请切换上方来源或从「精读拆解器」推入句子。</div>`;
+  } else {
+    const saved = state.dailySentState[item.id] || {};
+    const myMain = saved.myMain || "";
+    const myClause = saved.myClause || "";
+    const grade = curD3AiGrade || saved.aiGrade || null;
+    const stdSkel = (grade && grade.skeleton) || item.skeleton || saved.std?.skeleton || "";
+    const stdClause = (grade && grade.clauses) || item.clauses || saved.std?.clauses || "";
+    const stdCn = (grade && grade.cn) || item.cn || saved.std?.cn || "";
+    const showFb = curD3Revealed || Boolean(grade);
+
+    card.innerHTML = `<div class="sent-step-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <span class="dc-para-tag">${esc(item.source || "真题")}</span>
+          <span class="badge-sm" style="background:var(--surface-2);color:var(--muted);">${esc(item.badge || "长难句")}</span>
+        </div>
+        <button type="button" class="icon-btn" style="padding:4px 9px;font-size:12px;" data-say="${esc(item.en)}" data-say-kind="sent">🔊 句</button>
+      </div>
+      <div class="sent-en-box">${esc(item.en)}</div>
+
+      <div style="display:grid;gap:8px;">
+        <div>
+          <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">1. 主干是谁？（写出主语 + 谓语 + 宾语/表语）</label>
+          <textarea id="d3MainInp" class="sent-textarea" placeholder="先自己动脑找主干再看答案，例如：The reality is different...">${esc(myMain)}</textarea>
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">2. 哪块是从句/修饰？你打算怎么译？</label>
+          <textarea id="d3ClauseInp" class="sent-textarea" placeholder="标出定从/状从/非谓语/插入语，并试着写一句中文译文...">${esc(myClause)}</textarea>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;">
+        <button type="button" class="icon-btn" id="d3GradeAiBtn" style="background:var(--primary);color:#fff;border-color:var(--primary);font-weight:700;padding:8px 13px;" onclick="gradeDaily3Sentence(true)">🤖 提交给 AI 批改并对比</button>
+        <button type="button" class="icon-btn" onclick="gradeDaily3Sentence(false)">👁️ ${showFb ? "刷新对比" : "直接看参考/自评"}</button>
+      </div>
+      <div id="d3GradeStatus" style="font-size:12px;color:var(--muted);margin-top:6px;"></div>
+
+      ${showFb ? `
+        <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);">
+          ${grade ? `
+            <div class="sent-score-row">
+              <div class="sent-score-pill"><div class="sc">${esc(grade.mainScore ?? "-")}/10</div><div class="lb">主干准确度</div></div>
+              <div class="sent-score-pill"><div class="sc">${esc(grade.clauseScore ?? "-")}/10</div><div class="lb">从句切分</div></div>
+              <div class="sent-score-pill"><div class="sc">${esc(grade.transScore ?? "-")}/10</div><div class="lb">译文表达</div></div>
+            </div>
+            <div class="sent-critique"><strong>💡 一句纠偏：</strong>${esc(grade.critique || "")}</div>
+          ` : ""}
+          <div class="sent-compare-grid">
+            <div class="sent-cmp-col">
+              <div style="font-weight:700;margin-bottom:4px;">📝 我的手写</div>
+              <div><strong>主干：</strong>${esc(myMain || "（未填写）")}</div>
+              <div style="margin-top:4px;"><strong>从句与试译：</strong>${esc(myClause || "（未填写）")}</div>
+            </div>
+            <div class="sent-cmp-col std">
+              <div style="font-weight:700;color:var(--primary);margin-bottom:4px;">✅ 标准拆解</div>
+              <div><strong>主干：</strong>${esc(stdSkel || "（该句暂无预置主干，建议配置 AI Key 获取精准拆解）")}</div>
+              ${stdClause ? `<div style="margin-top:4px;"><strong>拆解：</strong>${esc(stdClause)}</div>` : ""}
+              ${stdCn ? `<div style="margin-top:4px;"><strong>译文：</strong>${esc(stdCn)}</div>` : ""}
+            </div>
+          </div>
+          <div class="d3-rate-row">
+            <button type="button" class="icon-btn" style="background:var(--ok-bg);color:var(--ok);border-color:rgba(21,128,61,0.3);font-weight:700;" onclick="rateDaily3Sentence('mastered')">✅ 秒懂掌握</button>
+            <button type="button" class="icon-btn" style="background:var(--warn-bg);color:var(--warn);border-color:rgba(180,83,9,0.3);font-weight:700;" onclick="rateDaily3Sentence('fuzzy')">🟡 模糊(3天后)</button>
+            <button type="button" class="icon-btn" style="background:var(--accent-bg);color:var(--accent);border-color:rgba(185,28,28,0.3);font-weight:700;" onclick="rateDaily3Sentence('hard')">🔴 卡壳(明天复)</button>
+          </div>
+        </div>
+      ` : ""}
+    </div>`;
+  }
+
+  // Render queue & due list
+  const qItems = [...(state.sentQueue || [])];
+  const qEl = document.getElementById("d3QueueList");
+  document.getElementById("d3QueueCount").textContent = `队列 ${qItems.length} 句`;
+  if (!qItems.length) {
+    qEl.innerHTML = `<div style="font-size:12.5px;color:var(--muted);">从「精读拆解器」点任意长难句旁的「➕ 每日3句」，就会出现在这里优先打卡。</div>`;
+  } else {
+    qEl.innerHTML = qItems.map(q => {
+      const st = state.dailySentState[q.id]?.status;
+      return `<div class="dc-item" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <div style="font-size:12.5px;">
+          <span class="dc-para-tag">${esc(q.source || "队列")}</span>
+          ${st === "mastered" ? '<span class="badge-sm" style="background:var(--ok-bg);color:var(--ok);">已掌握</span> ' : ""}
+          ${esc(q.en.slice(0, 120))}${q.en.length > 120 ? "…" : ""}
+        </div>
+        <button type="button" class="icon-btn" style="padding:3px 7px;font-size:11px;color:var(--accent);flex-shrink:0;" onclick="removeFromSentQueue('${esc(q.id)}')">移除</button>
+      </div>`;
+    }).join("");
+  }
+}
+
+window.selectD3Idx = function(i) {
+  curD3Idx = i;
+  curD3Revealed = false;
+  curD3AiGrade = null;
+  renderDaily3All();
+};
+
+window.removeFromSentQueue = function(id) {
+  state.sentQueue = (state.sentQueue || []).filter(x => x.id !== id);
+  saveState();
+  renderDaily3All();
+};
+
+window.gradeDaily3Sentence = async function(useAI) {
+  const item = curD3Deck[curD3Idx];
+  if (!item) return;
+  const myMain = (document.getElementById("d3MainInp")?.value || "").trim();
+  const myClause = (document.getElementById("d3ClauseInp")?.value || "").trim();
+  if (useAI && !myMain && !myClause) {
+    toast("先写下你的主干判断或译文再提交批改哦～");
+    return;
+  }
+  const prev = state.dailySentState[item.id] || {};
+  state.dailySentState[item.id] = {
+    ...prev,
+    en: item.en,
+    source: item.source,
+    myMain,
+    myClause,
+    lastDate: localDateStr(),
+    std: { skeleton: item.skeleton || prev.std?.skeleton || "", clauses: item.clauses || prev.std?.clauses || "", cn: item.cn || prev.std?.cn || "" }
+  };
+
+  if (!useAI) {
+    curD3Revealed = true;
+    saveState();
+    renderDaily3All();
+    return;
+  }
+
+  const stEl = document.getElementById("d3GradeStatus");
+  const btn = document.getElementById("d3GradeAiBtn");
+  if (btn) btn.disabled = true;
+  if (stEl) stEl.textContent = "🤖 AI 正在批改你的拆解…";
+  try {
+    if (!state.aiConfig || !state.aiConfig.apiKey) {
+      document.getElementById("d3AiCfgBox").classList.remove("hidden");
+      renderInlineAiCfg("d3AiCfgBox");
+    }
+    const sys = "你是考研英语长难句批改教练。只输出合法 JSON 对象，评判严格但鼓励。";
+    const usr = `原句：${item.en}
+学生手写主干：${myMain || "（未填）"}
+学生手写从句拆解与试译：${myClause || "（未填）"}
+
+请返回严格 JSON：
+{
+  "mainScore": 0-10整数,
+  "clauseScore": 0-10整数,
+  "transScore": 0-10整数,
+  "critique": "一句直指最关键错因或肯定亮点的话(50字内)",
+  "skeleton": "精简英文主干",
+  "clauses": "简洁指出各从句/非谓语修饰关系及熟词僻义",
+  "cn": "流畅准确的参考译文"
+}`;
+    const reply = await callByokAI(sys, usr, 0.2);
+    const parsed = extractJsonFromReply(reply);
+    curD3AiGrade = parsed;
+    curD3Revealed = true;
+    state.dailySentState[item.id].aiGrade = parsed;
+    state.dailySentState[item.id].std = {
+      skeleton: parsed.skeleton || item.skeleton || "",
+      clauses: parsed.clauses || item.clauses || "",
+      cn: parsed.cn || item.cn || ""
+    };
+    saveState();
+    renderDaily3All();
+    toast("✅ 批改完成！请选择自评完成本句打卡");
+  } catch (e) {
+    if (stEl) stEl.textContent = "❌ 批改失败：" + e.message;
+    toast("批改失败：" + e.message);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+};
+
+window.rateDaily3Sentence = function(rating) {
+  const item = curD3Deck[curD3Idx];
+  if (!item) return;
+  const today = localDateStr();
+  const prev = state.dailySentState[item.id] || {};
+  const nextDue = rating === "mastered" ? addDaysStr(today, 30) : (rating === "fuzzy" ? addDaysStr(today, 3) : addDaysStr(today, 1));
+  state.dailySentState[item.id] = {
+    ...prev,
+    en: item.en,
+    source: item.source,
+    status: rating,
+    nextDue,
+    lastDate: today
+  };
+  if (!Array.isArray(state.dailySentLog[today])) state.dailySentLog[today] = [];
+  if (!state.dailySentLog[today].includes(item.id)) state.dailySentLog[today].push(item.id);
+  saveState();
+  curD3Revealed = false;
+  curD3AiGrade = null;
+  if (curD3Idx < curD3Deck.length - 1) curD3Idx++;
+  renderDaily3All();
+  toast(rating === "mastered" ? "✅ 已掌握！打卡 +1" : (rating === "fuzzy" ? "🟡 3天后回炉！打卡 +1" : "🔴 明天必复！打卡 +1"));
+};
 
 // Init
 initReaderTabs();
