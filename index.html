@@ -760,6 +760,37 @@
     white-space: pre-wrap;
     color: var(--text);
   }
+  .action-score-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .manual-score-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .manual-score-inp {
+    width: 68px;
+    padding: 3px 6px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    font-family: inherit;
+  }
+  .manual-score-inp:focus { border-color: var(--primary); outline: none; }
   .score-banner {
     background: linear-gradient(135deg, var(--primary-bg), var(--surface));
     border: 1.5px solid var(--primary);
@@ -3278,12 +3309,13 @@ let examTimerHandle = null;
 
 function getExamDraft(eid) {
   if (!state.examDrafts[eid]) {
-    state.examDrafts[eid] = { answers: {}, trans: {}, writeA: "", writeB: "", writeBHint: "", submitted: false, aiGrades: {} };
+    state.examDrafts[eid] = { answers: {}, trans: {}, writeA: "", writeB: "", writeBHint: "", submitted: false, aiGrades: {}, manualScores: { writeA: "", writeB: "", trans: "" } };
   }
   const d = state.examDrafts[eid];
   if (!d.answers) d.answers = {};
   if (!d.trans) d.trans = {};
   if (!d.aiGrades) d.aiGrades = {};
+  if (!d.manualScores || typeof d.manualScores !== "object") d.manualScores = { writeA: "", writeB: "", trans: "" };
   if (typeof d.writeBHint !== "string") d.writeBHint = "";
   return d;
 }
@@ -3516,6 +3548,38 @@ function parseAiScore(text) {
   return m ? parseFloat(m[1]) : null;
 }
 
+window.saveManualScore = function(kind, val, maxScore) {
+  const draft = getExamDraft(curExamHallId);
+  const s = String(val == null ? "" : val).trim();
+  if (s === "") {
+    draft.manualScores[kind] = "";
+  } else {
+    let n = parseFloat(s);
+    if (!Number.isFinite(n)) return;
+    if (n < 0) n = 0;
+    if (n > maxScore) n = maxScore;
+    draft.manualScores[kind] = String(n);
+  }
+  saveState();
+  renderScoreBanner();
+};
+
+function getSubjScore(draft, kind) {
+  const mRaw = draft && draft.manualScores ? draft.manualScores[kind] : "";
+  if (mRaw !== "" && mRaw != null) {
+    const n = parseFloat(mRaw);
+    if (Number.isFinite(n)) return { score: n, source: "manual" };
+  }
+  const ai = parseAiScore(draft && draft.aiGrades ? draft.aiGrades[kind] : "");
+  if (ai != null && Number.isFinite(ai)) return { score: ai, source: "ai" };
+  return { score: null, source: null };
+}
+
+function renderManualScoreBox(kind, maxScore, draft) {
+  const cur = (draft && draft.manualScores && draft.manualScores[kind] != null) ? draft.manualScores[kind] : "";
+  return `<span class="manual-score-box">✏️ 手动填分（免API）：<input type="number" class="manual-score-inp" min="0" max="${maxScore}" step="0.5" placeholder="--" value="${esc(cur)}" oninput="saveManualScore('${kind}', this.value, ${maxScore})"> / ${maxScore} 分</span>`;
+}
+
 function renderScoreBanner() {
   const el = document.getElementById("examScoreBanner");
   const pack = EXAM_CACHE[curExamHallId];
@@ -3523,11 +3587,17 @@ function renderScoreBanner() {
   const draft = getExamDraft(curExamHallId);
   if (!draft.submitted) { el.innerHTML = ""; return; }
   const s = computeObjectiveScore(pack, draft);
-  const aiA = parseAiScore(draft.aiGrades?.writeA || "");
-  const aiB = parseAiScore(draft.aiGrades?.writeB || "");
-  const aiTr = parseAiScore(draft.aiGrades?.trans || "");
-  const aiTotal = (aiA || 0) + (aiB || 0) + (aiTr || 0);
-  const grandTotal = s.total + aiTotal;
+  const subA = getSubjScore(draft, "writeA");
+  const subB = getSubjScore(draft, "writeB");
+  const subTr = getSubjScore(draft, "trans");
+  const hasSubj = subA.score != null || subB.score != null || subTr.score != null;
+  const subjTotal = (subA.score || 0) + (subB.score || 0) + (subTr.score || 0);
+  const grandTotal = s.total + subjTotal;
+  const subjParts = [];
+  if (subA.score != null) subjParts.push(`小作文${subA.score}${subA.source === "manual" ? "手填" : "AI"}`);
+  if (subB.score != null) subjParts.push(`大作文${subB.score}${subB.source === "manual" ? "手填" : "AI"}`);
+  if (subTr.score != null) subjParts.push(`翻译${subTr.score}${subTr.source === "manual" ? "手填" : "AI"}`);
+  const subjTag = subjParts.length ? `（${subjParts.join(" · ")}）` : "";
   const totalAnswered = getAllObjQuestions(pack.exam_paper).filter(q => draft.answers[String(q.num)]).length;
   const scoreLine = s.maxVerified > 0
     ? `客观题 ${s.total.toFixed(1)} <span style="font-size:14px;color:var(--muted);font-weight:600;">/ ${s.maxVerified.toFixed(1)} 分（已核对部分）</span>`
@@ -3545,7 +3615,7 @@ function renderScoreBanner() {
           <div style="font-size:12.5px;color:var(--primary);font-weight:700;">🏁 ${esc(pack.meta.title)} · 交卷成绩单</div>
           <div style="font-size:26px;font-weight:800;margin-top:2px;">
             ${scoreLine}
-            ${aiTotal > 0 ? `<span style="font-size:15px;color:var(--warn);margin-left:10px;">+ 主观题AI估分 ${aiTotal.toFixed(1)} = 合计 ${grandTotal.toFixed(1)} 分</span>` : ""}
+            ${hasSubj ? `<span style="font-size:15px;color:var(--warn);margin-left:10px;">+ 主观题估分 ${subjTotal.toFixed(1)}${subjTag} = 合计 ${grandTotal.toFixed(1)} 分</span>` : ""}
           </div>
           <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">
             ${detailLine}
@@ -3588,7 +3658,7 @@ document.getElementById("examSubmitBtn").onclick = () => {
 };
 document.getElementById("examResetDraftBtn").onclick = () => {
   if (!confirm("确定清空当前试卷的所有作答与批改记录吗？")) return;
-  state.examDrafts[curExamHallId] = { answers: {}, trans: {}, writeA: "", writeB: "", writeBHint: "", submitted: false, aiGrades: {} };
+  state.examDrafts[curExamHallId] = { answers: {}, trans: {}, writeA: "", writeB: "", writeBHint: "", submitted: false, aiGrades: {}, manualScores: { writeA: "", writeB: "", trans: "" } };
   saveState();
   renderExamHall();
 };
@@ -3997,8 +4067,9 @@ function renderPartBSection(paper, draft) {
   </div>`;
 }
 
-function renderTranslationSection(paper, draft) {
+function renderTranslationSection(pack, paper, draft) {
   const tr = paper.translation;
+  const maxTr = pack.meta.exam === "en1" ? 10 : 15;
   const passHtml = (tr.paragraphs || []).map(p => `<p class="passage-p" style="font-size:15px;">${esc(p)}</p>`).join("");
   const inputsHtml = (tr.items || []).map(it => `
     <div style="margin-bottom:10px;">
@@ -4008,11 +4079,14 @@ function renderTranslationSection(paper, draft) {
   `).join("");
   const fb = draft.aiGrades?.trans || "";
   return `<div class="card">
-    <h3 style="margin:0 0 8px 0;">Section III · 翻译（英译汉）</h3>
+    <h3 style="margin:0 0 8px 0;">Section III · 翻译（英译汉 · ${maxTr}分）</h3>
     <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${esc(tr.directions)}</div>
     ${passHtml}
     ${inputsHtml}
-    <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="runAiGrade('trans')">🤖 AI 批改翻译并估分</button>
+    <div class="action-score-row">
+      <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="runAiGrade('trans')">🤖 AI 批改翻译并估分</button>
+      ${renderManualScoreBox("trans", maxTr, draft)}
+    </div>
     <div id="ai-fb-trans" class="ai-feedback-box ${fb ? "" : "hidden"}">${esc(fb)}</div>
   </div>`;
 }
@@ -4214,8 +4288,9 @@ function renderWritingSection(pack, paper, draft) {
       ${renderWritingPhotoPreview("writeA", "writeA", "手写小作文照片")}
       ${hwA ? `<div class="handwriting-box"><strong>🖋️ 卷面书写印象评价：</strong>\n${esc(hwA)}</div>` : ""}
       <textarea class="exam-ta" placeholder="在此输入你的小作文英文正文（或上方拍照识字自动填入）..." oninput="saveExamDraftText('writeA', this.value)">${esc(draft.writeA || "")}</textarea>
-      <div style="margin-top:8px;">
+      <div class="action-score-row">
         <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="runAiGrade('writeA')">🤖 AI 五档精批（估分/纠错/升格/范文）</button>
+        ${renderManualScoreBox("writeA", 10, draft)}
       </div>
       <div id="ai-fb-writeA" class="ai-feedback-box ${fbA ? "" : "hidden"}">${esc(fbA)}</div>
     </div>` : "";
@@ -4241,8 +4316,9 @@ function renderWritingSection(pack, paper, draft) {
       ${hwB ? `<div class="handwriting-box"><strong>🖋️ 卷面书写印象评价：</strong>\n${esc(hwB)}</div>` : ""}
       <input type="text" class="write-hint-inp" placeholder="🖼️ 图画/图表要点补充（选填，可手动填1–2句或上方上传原题图自动识别，帮 AI 精准判跑题）" value="${esc(draft.writeBHint || "")}" oninput="saveExamDraftText('writeBHint', this.value)">
       <textarea class="exam-ta" style="min-height:210px;" placeholder="在此输入你的大作文英文正文（或上方拍照识字自动填入）..." oninput="saveExamDraftText('writeB', this.value)">${esc(draft.writeB || "")}</textarea>
-      <div style="margin-top:8px;">
+      <div class="action-score-row">
         <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="runAiGrade('writeB')">🤖 AI 五档精批（估分/纠错/升格/范文）</button>
+        ${renderManualScoreBox("writeB", isEN1 ? 20 : 15, draft)}
       </div>
       <div id="ai-fb-writeB" class="ai-feedback-box ${fbB ? "" : "hidden"}">${esc(fbB)}</div>
     </div>
@@ -4266,7 +4342,7 @@ function renderExamHall() {
   if (sec === "cloze" || sec === "all") html += renderClozeSection(paper, draft);
   if (sec === "reading" || sec === "all") html += renderReadingSection(paper, draft);
   if (sec === "partb" || sec === "all") html += renderPartBSection(paper, draft);
-  if (sec === "translation" || sec === "all") html += renderTranslationSection(paper, draft);
+  if (sec === "translation" || sec === "all") html += renderTranslationSection(pack, paper, draft);
   if (sec === "writing" || sec === "all") html += renderWritingSection(pack, paper, draft);
   box.innerHTML = html;
 }
@@ -4426,6 +4502,9 @@ function mergeRemotePayload(obj) {
       });
       Object.keys(inc.aiGrades || {}).forEach(k => {
         if (String(inc.aiGrades[k] || "").trim()) cur.aiGrades[k] = inc.aiGrades[k];
+      });
+      Object.keys(inc.manualScores || {}).forEach(k => {
+        if (inc.manualScores[k] !== "" && inc.manualScores[k] != null) cur.manualScores[k] = inc.manualScores[k];
       });
       if (String(inc.writeA || "").trim()) cur.writeA = inc.writeA;
       if (String(inc.writeB || "").trim()) cur.writeB = inc.writeB;
