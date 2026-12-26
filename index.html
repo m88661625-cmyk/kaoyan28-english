@@ -664,6 +664,102 @@
     line-height: 1.65;
     white-space: pre-wrap;
   }
+  .tpl-panel {
+    margin: 8px 0 10px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .tpl-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+  .tpl-tab-btn {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tpl-tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .tpl-box {
+    padding: 10px 11px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    white-space: pre-wrap;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .tpl-phrases {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: var(--primary-bg);
+    border: 1px dashed rgba(15, 118, 110, 0.35);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text);
+    white-space: pre-wrap;
+  }
+  .write-hint-inp {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12.5px;
+    font-family: inherit;
+    margin-bottom: 8px;
+  }
+  .write-hint-inp:focus { border-color: var(--primary); outline: none; }
+  .wc-badge-ok { color: var(--primary); font-weight: 700; }
+  .wc-badge-warn { color: var(--warn); font-weight: 700; }
+  .photo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 8px;
+  }
+  .photo-preview-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    margin: 6px 0 9px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .photo-thumb {
+    max-height: 92px;
+    max-width: 150px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    object-fit: cover;
+    display: block;
+  }
+  .handwriting-box {
+    margin: 6px 0 9px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--warn);
+    font-size: 12.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: var(--text);
+  }
   .score-banner {
     background: linear-gradient(135deg, var(--primary-bg), var(--surface));
     border: 1.5px solid var(--primary);
@@ -3182,12 +3278,13 @@ let examTimerHandle = null;
 
 function getExamDraft(eid) {
   if (!state.examDrafts[eid]) {
-    state.examDrafts[eid] = { answers: {}, trans: {}, writeA: "", writeB: "", submitted: false, aiGrades: {} };
+    state.examDrafts[eid] = { answers: {}, trans: {}, writeA: "", writeB: "", writeBHint: "", submitted: false, aiGrades: {} };
   }
   const d = state.examDrafts[eid];
   if (!d.answers) d.answers = {};
   if (!d.trans) d.trans = {};
   if (!d.aiGrades) d.aiGrades = {};
+  if (typeof d.writeBHint !== "string") d.writeBHint = "";
   return d;
 }
 
@@ -3245,26 +3342,74 @@ document.getElementById("examAiCfgBtn").onclick = () => {
 };
 
 function renderAiCfgBox() {
-  const c = state.aiConfig;
+  const c = state.aiConfig || {};
   const box = document.getElementById("examAiCfgBox");
   box.innerHTML = `
     <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">🤖 作文与翻译 AI 批改设置（使用你自己的 API Key，仅保存在本机浏览器）</div>
+    <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;">① 文本批改模型（五档精批 / 翻译批改 / 阅读拆解 / 长难句）</div>
     <div style="display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
       <input type="text" id="aiBaseUrlInp" placeholder="API Base URL" value="${esc(c.baseUrl || "https://api.deepseek.com/v1")}">
       <input type="text" id="aiModelInp" placeholder="模型名" value="${esc(c.model || "deepseek-chat")}">
       <input type="password" id="aiKeyInp" placeholder="填写你自己的 API Key (sk-...)" value="${esc(c.apiKey || "")}">
     </div>
+    <div style="margin-top:10px;padding-top:9px;border-top:1px dashed var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px;">
+        <span style="font-size:12px;font-weight:600;color:var(--muted);">② 📷 视觉识字模型（选填，用于拍照识别手写作文 & 看图画/图表）</span>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;">
+          <button type="button" class="icon-btn" style="padding:2px 7px;font-size:11.5px;" onclick="applyVisionPreset('gemini')">Gemini 2.5 Flash</button>
+          <button type="button" class="icon-btn" style="padding:2px 7px;font-size:11.5px;" onclick="applyVisionPreset('qwen')">通义千问 VL</button>
+          <button type="button" class="icon-btn" style="padding:2px 7px;font-size:11.5px;" onclick="applyVisionPreset('siliconflow')">硅基流动 VL</button>
+          <button type="button" class="icon-btn" style="padding:2px 7px;font-size:11.5px;" onclick="applyVisionPreset('openai')">GPT-4o-mini</button>
+          <button type="button" class="icon-btn" style="padding:2px 7px;font-size:11.5px;" onclick="applyVisionPreset('reuse')">复用上方</button>
+        </div>
+      </div>
+      <div style="display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <input type="text" id="aiVisionBaseUrlInp" placeholder="视觉 API Base URL（留空则复用上方）" value="${esc(c.visionBaseUrl || "")}">
+        <input type="text" id="aiVisionModelInp" placeholder="视觉模型名（如 gemini-2.5-flash）" value="${esc(c.visionModel || "")}">
+        <input type="password" id="aiVisionKeyInp" placeholder="视觉 API Key（留空则复用上方）" value="${esc(c.visionApiKey || "")}">
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">💡 DeepSeek 纯文本接口不支持图片，拍照识字请任选上方一个视觉预设并填 Key（如 Google AI Studio 免费申请的 Gemini Key）；不填也可正常打字批改。</div>
+    </div>
     <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;">
       <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="saveAiConfig()">💾 保存设置</button>
-      <span style="font-size:11.5px;color:var(--muted);">每位使用者自填自己的 Key，直连 DeepSeek / 通义千问 / 硅基流动 / Gemini 等 OpenAI 兼容接口，不经第三方服务器、不消耗站长额度。</span>
+      <span style="font-size:11.5px;color:var(--muted);">所有 Key 仅保存在本机浏览器，直连对应官方接口，不经第三方服务器。</span>
     </div>
   `;
+}
+window.applyVisionPreset = function(preset) {
+  const map = {
+    gemini: { u: "https://generativelanguage.googleapis.com/v1beta/openai", m: "gemini-2.5-flash" },
+    qwen: { u: "https://dashscope.aliyuncs.com/compatible-mode/v1", m: "qwen-vl-plus" },
+    siliconflow: { u: "https://api.siliconflow.cn/v1", m: "Qwen/Qwen2.5-VL-72B-Instruct" },
+    openai: { u: "https://api.openai.com/v1", m: "gpt-4o-mini" },
+    reuse: { u: "", m: "" }
+  };
+  const p = map[preset];
+  if (!p) return;
+  const uEl = document.getElementById("aiVisionBaseUrlInp");
+  const mEl = document.getElementById("aiVisionModelInp");
+  const kEl = document.getElementById("aiVisionKeyInp");
+  if (uEl) uEl.value = p.u;
+  if (mEl) mEl.value = p.m;
+  if (preset === "reuse" && kEl) kEl.value = "";
+  toast(preset === "reuse" ? "已切回复用上方文本接口，请点击保存设置" : "已填入 " + p.m + " 预设，请补填视觉 Key 后保存");
+};
+function getVisionConfig() {
+  const c = state.aiConfig || {};
+  return {
+    baseUrl: (c.visionBaseUrl || c.baseUrl || "https://api.deepseek.com/v1").trim(),
+    model: (c.visionModel || c.model || "deepseek-chat").trim(),
+    apiKey: (c.visionApiKey || c.apiKey || "").trim()
+  };
 }
 window.saveAiConfig = function() {
   state.aiConfig = {
     baseUrl: (document.getElementById("aiBaseUrlInp").value || "https://api.deepseek.com/v1").trim(),
     model: (document.getElementById("aiModelInp").value || "deepseek-chat").trim(),
-    apiKey: (document.getElementById("aiKeyInp").value || "").trim()
+    apiKey: (document.getElementById("aiKeyInp").value || "").trim(),
+    visionBaseUrl: ((document.getElementById("aiVisionBaseUrlInp") || {}).value || "").trim(),
+    visionModel: ((document.getElementById("aiVisionModelInp") || {}).value || "").trim(),
+    visionApiKey: ((document.getElementById("aiVisionKeyInp") || {}).value || "").trim()
   };
   saveState();
   toast("✅ AI 批改设置已保存至本机浏览器");
@@ -3324,7 +3469,16 @@ window.saveExamDraftText = function(field, val, subKey) {
   else draft[field] = val;
   saveState();
   const wcEl = document.getElementById("wc-" + field);
-  if (wcEl) wcEl.textContent = countEngWords(val);
+  if (wcEl) {
+    const wc = countEngWords(val);
+    wcEl.textContent = wc;
+    if (field === "writeA" || field === "writeB") {
+      const pack = EXAM_CACHE[curExamHallId];
+      const isEN1 = pack && pack.meta && pack.meta.exam === "en1";
+      const minW = field === "writeA" ? 100 : (isEN1 ? 160 : 150);
+      wcEl.className = wc >= minW ? "wc-badge-ok" : (wc > 0 ? "wc-badge-warn" : "");
+    }
+  }
 };
 
 function computeObjectiveScore(pack, draft) {
@@ -3434,7 +3588,7 @@ document.getElementById("examSubmitBtn").onclick = () => {
 };
 document.getElementById("examResetDraftBtn").onclick = () => {
   if (!confirm("确定清空当前试卷的所有作答与批改记录吗？")) return;
-  state.examDrafts[curExamHallId] = { answers: {}, trans: {}, writeA: "", writeB: "", submitted: false, aiGrades: {} };
+  state.examDrafts[curExamHallId] = { answers: {}, trans: {}, writeA: "", writeB: "", writeBHint: "", submitted: false, aiGrades: {} };
   saveState();
   renderExamHall();
 };
@@ -3454,12 +3608,83 @@ window.runAiGrade = async function(kind) {
     maxScore = 10;
     userContent = (draft.writeA || "").trim();
     if (!userContent) { toast("请先填写小作文再批改"); return; }
-    prompt = `你是考研英语阅卷专家。请按全国硕士研究生招生考试${pack.meta.exam_label}小作文评分标准（满分10分）批改下面这篇作文。\n题目要求：${pack.exam_paper.writing.partA.directions}\n\n请按以下结构输出（中文讲解，简洁专业）：\n1. 【预估得分】：X/10分（含档次说明）\n2. 【审题与要点检查】\n3. 【逐句语法与拼写纠错】（列原句→修改建议→原因）\n4. 【高分表达升级建议】（2-4条）\n5. 【行文思路与范文要点】`;
+    const wc = countEngWords(userContent);
+    prompt = `你是全国硕士研究生招生考试${pack.meta.exam_label}资深阅卷组长。请严格依据教育部考研英语大纲【应用文（小作文）五档评分标准】（满分10分）批改下面这篇作文。
+
+【官方五档评分量表】
+- 第五档（9–10分）：很好地完成了试题规定的任务；包含所有内容要点；使用丰富的语法结构和词汇；语言自然流畅，语法错误极少；有效采用不同衔接手段，层次清晰；格式与语域（正式/半正式/非正式）完全恰当。
+- 第四档（7–8分）：较好地完成了任务；包含所有内容要点，允许漏掉1–2个次重点；语法结构和词汇满足要求，有少量错误但不影响理解；衔接较自然；格式与语域基本恰当。
+- 第三档（5–6分）：基本完成了任务；包含多数内容要点；词汇和语法结构基本满足要求，存在一些错误但不严重影响理解；衔接不够自然。
+- 第二档（3–4分）：未能按要求完成任务；漏掉或未清楚阐述主要内容要点；语法单调、词汇有限，错误较多影响理解。
+- 第一档（1–2分）：明显未完成任务；要点严重缺失，语言支离破碎，大量严重错误。
+
+【硬性扣分规则】
+- 词数：要求约100词；少于90词视缺口扣1–2分；少于70词大幅扣分。
+- 格式与语域：称呼、正文分段、落款/签名（或 Notice 的标题/正文/落款单位与日期）有误或语域不当扣1分。
+
+【题目要求】：${pack.exam_paper.writing.partA.directions}
+【学生实际词数】：${wc}词（已由程序精确统计，请勿自行重新数词，直接据此判定字数扣分）
+
+请严格按以下6段结构输出（中文讲解，客观严格、避免虚高给分）：
+1. 【预估得分】：X/10分（第X档）
+   - 分项明细：内容要点(X/3) | 格式与语域(X/2) | 结构连贯(X/2) | 词汇句式(X/1.5) | 语法拼写(X/1.5) | 字数扣分(-X分)
+2. 【审题、要点与格式检查】（逐一核对题目要点是否覆盖、称呼落款与语域是否恰当）
+3. 【逐句语法与拼写纠错】（列「原句 → 修改建议 → 原因」）
+4. 【高分表达升级建议】（2–4条，用更地道的功能句替换平庸表达）
+5. 【基于你原文的高分升格改写版】（保留学生原有思路，按9分五档标准重写，约110词）
+6. 【考场完整高分范文】（严格控制在100–120词，含规范格式；结尾附1句结构/模板要点提示）`;
   } else if (kind === "writeB") {
     maxScore = isEN1 ? 20 : 15;
     userContent = (draft.writeB || "").trim();
     if (!userContent) { toast("请先填写大作文再批改"); return; }
-    prompt = `你是考研英语阅卷专家。请按全国硕士研究生招生考试${pack.meta.exam_label}大作文评分标准（满分${maxScore}分）批改下面这篇作文。\n题目要求：${pack.exam_paper.writing.partB.directions}\n\n请按以下结构输出（中文讲解，简洁专业）：\n1. 【预估得分】：X/${maxScore}分（含五档评分说明）\n2. 【审题立意与结构评价】\n3. 【逐句语法与拼写纠错】（列原句→修改建议→原因）\n4. 【高分表达与句式升级】（3-5条）\n5. 【高分写作思路拆解】`;
+    const wc = countEngWords(userContent);
+    const hintText = String(draft.writeBHint || "").trim();
+    const hintBlock = hintText
+      ? `【图画/图表内容补充（学生提供）】：${hintText}`
+      : `【图画/图表内容补充】：未填写（注：你无法直接看到PDF图片，请结合题目Directions与学生首段描述判断逻辑自洽性，并在评价中提醒学生：如需精确核查是否跑题或漏描述，可补充1–2句图画/图表要点）`;
+
+    const rubricBlock = isEN1
+      ? `【官方英语一大作文五档评分量表（满分20分）】
+- 第五档（17–20分）：很好地完成了任务；准确描述图画并深刻提炼寓意；内容充实、论证有力；语法结构和词汇丰富多样，允许极个别小错误；衔接自然，篇章结构严谨。
+- 第四档（13–16分）：较好地完成了任务；较准确描述图画并点明主旨；语法结构和词汇较丰富，有少量错误但不影响理解；层次清晰。
+- 第三档（9–12分）：基本完成了任务；能描述图画大意并给出相关评论，但论证较空洞或偶有偏题；存在较多语言错误但基本不影响理解。
+- 第二档（5–8分）：未能按要求完成任务；漏写关键图画要素或寓意偏离；语法单调、词汇有限，错误较多影响理解。
+- 第一档（1–4分）：明显未完成任务；跑题严重，语言支离破碎。
+
+【英语一硬性扣分红线】
+- 词数红线：要求160–200词；少于160词按缺口每少约10词扣0.5–1分；少于130词大幅扣分。
+- 跑题红线：立意偏离图画核心寓意直接跌至二档及以下（≤8分）。
+- 反模板红线：生搬僵化“万人雷同模板”且与图画细节脱节、充斥空话套话，压至三档中下（≤10分）。`
+      : `【官方英语二大作文五档评分量表（满分15分）】
+- 第五档（13–15分）：很好地完成了任务；准确概括图表核心数据与趋势；原因分析合理充分；语言丰富自然流畅，极少错误；衔接清晰。
+- 第四档（10–12分）：较好地完成了任务；主要数据趋势概括准确；分析较清晰，少量语言错误不影响理解。
+- 第三档（7–9分）：基本完成了任务；能提及部分数据但有遗漏或概括不准；原因论证较单薄，语言有一定错误。
+- 第二档（4–6分）：未能按要求完成任务；漏掉关键数据或与图表矛盾；表达局限，错误较多影响理解。
+- 第一档（1–3分）：明显未完成任务；严重跑题或语言支离破碎。
+
+【英语二硬性扣分红线】
+- 词数红线：要求不少于150词；少于150词按缺口扣分；少于120词大幅扣分。
+- 数据红线：漏核心趋势/关键占比或写错数据关系直接压档。
+- 反模板红线：生搬模板且与数据脱节压至三档中下。`;
+
+    const stdWordTarget = isEN1 ? "约175词" : "约160词";
+    const sampleWordRange = isEN1 ? "170–195词" : "155–175词";
+    prompt = `你是全国硕士研究生招生考试${pack.meta.exam_label}资深阅卷组长。请严格依据教育部考研英语大纲批改下面这篇大作文。
+
+${rubricBlock}
+
+【题目要求】：${pack.exam_paper.writing.partB.directions}
+${hintBlock}
+【学生实际词数】：${wc}词（已由程序精确统计，请勿自行重新数词，直接据此判定字数扣分）
+
+请严格按以下6段结构输出（中文讲解，客观严格、避免虚高给分）：
+1. 【预估得分】：X/${maxScore}分（第X档）
+   - 分项明细：审题与立意/数据 | 结构连贯 | 词汇句式 | 语法拼写 | 字数与反模板检查（给出各维评价与扣分原因）
+2. 【审题立意与结构评价】（含图画/图表要点核对与“是否模板痕迹过重”判断）
+3. 【逐句语法与拼写纠错】（列「原句 → 修改建议 → 原因」）
+4. 【高分表达与句式升级】（3–5条，优先示范非谓语/倒装/强调/同位语/定语从句等加分结构）
+5. 【基于你原文的高分升格改写版】（保留学生原有立意与论据，升级至第五档标准，${stdWordTarget}）
+6. 【考场完整高分范文】（严格控制在${sampleWordRange}，结尾标注2–3个可复用的核心框架句）`;
   } else {
     maxScore = isEN1 ? 10 : 15;
     const trItems = pack.exam_paper.translation.items || [];
@@ -3469,7 +3694,7 @@ window.runAiGrade = async function(kind) {
   }
 
   const fbBox = document.getElementById("ai-fb-" + kind);
-  if (fbBox) { fbBox.classList.remove("hidden"); fbBox.textContent = "🤖 AI 批改中，请稍候…"; }
+  if (fbBox) { fbBox.classList.remove("hidden"); fbBox.textContent = "🤖 AI 五档精批中，请稍候…"; }
 
   try {
     if (!cfg.apiKey) {
@@ -3484,10 +3709,10 @@ window.runAiGrade = async function(kind) {
       body: JSON.stringify({
         model: cfg.model || "deepseek-chat",
         messages: [
-          { role: "system", content: "你是资深考研英语阅卷老师，评分客观严格，讲解清晰可执行。" },
+          { role: "system", content: "你是资深考研英语阅卷组长，熟悉全国统考英语一与英语二五档评分细则、字数扣分线与反模板规则。评分客观严格、不虚高给分，讲解清晰可执行。" },
           { role: "user", content: prompt + "\n\n---\n学生作答：\n" + userContent }
         ],
-        temperature: 0.3
+        temperature: 0.2
       })
     });
     const j = await r.json();
@@ -3501,6 +3726,194 @@ window.runAiGrade = async function(kind) {
   } catch (e) {
     if (fbBox) fbBox.textContent = "❌ 批改失败：" + e.message;
     toast("AI 批改失败：" + e.message);
+  }
+};
+
+// ── 手写作文拍照识字 & 原题图画识别（仅内存缓存，不写入 localStorage） ──
+const examImgCache = {};
+
+function compressImageFile(file, maxSide = 1600, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("读取图片失败"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("无法解析该图片格式"));
+      img.onload = () => {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxSide || h > maxSide) {
+          const ratio = Math.min(maxSide / w, maxSide / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+        resolve({ dataUrl, kb });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+window.handleEssayPhoto = async function(slot, inputEl) {
+  const file = inputEl && inputEl.files && inputEl.files[0];
+  if (!file) return;
+  try {
+    toast("⏳ 正在压缩图片…");
+    const res = await compressImageFile(file, 1600, 0.82);
+    examImgCache[curExamHallId + ":" + slot] = res;
+    if (inputEl) inputEl.value = "";
+    renderExamHall();
+    toast(`✅ 图片已就绪（约 ${res.kb} KB），点击识字按钮即可识别`);
+  } catch (e) {
+    if (inputEl) inputEl.value = "";
+    toast("❌ 图片处理失败：" + e.message);
+  }
+};
+
+window.clearEssayPhoto = function(slot) {
+  delete examImgCache[curExamHallId + ":" + slot];
+  renderExamHall();
+};
+
+function formatVisionError(msg) {
+  const s = String(msg || "");
+  if (/image|vision|multimodal|content.*type|unknown variant|unsupported/i.test(s)) {
+    return s + "（提示：当前接口可能不支持图片输入，请在「⚙️ AI批改设置 → ② 视觉识字模型」中选择 Gemini / 通义千问 VL / 硅基流动 VL / GPT-4o-mini 并填写对应 Key）";
+  }
+  return s;
+}
+
+window.runHandwritingOcr = async function(field, autoGrade = false) {
+  const imgItem = examImgCache[curExamHallId + ":" + field];
+  if (!imgItem || !imgItem.dataUrl) { toast("请先拍照或上传手写作文图片"); return; }
+  const vcfg = getVisionConfig();
+  if (!vcfg.apiKey) {
+    document.getElementById("examAiCfgBox").classList.remove("hidden");
+    renderAiCfgBox();
+    toast("请先在「⚙️ AI批改设置 → ② 视觉识字模型」填写支持看图的 API Key");
+    return;
+  }
+  const draft = getExamDraft(curExamHallId);
+  const hwKey = field === "writeA" ? "handwritingA" : "handwritingB";
+  const btnLabel = autoGrade ? "🔍 识字并直接五档精批" : "🔍 识字填入并评卷面";
+  toast("📷 正在识别手写作文并评估卷面，请稍候…");
+  const statusEl = document.getElementById("ocr-status-" + field);
+  if (statusEl) { statusEl.classList.remove("hidden"); statusEl.textContent = "⏳ 正在识字与评估卷面中…"; }
+
+  try {
+    const url = vcfg.baseUrl.replace(/\/$/, "") + "/chat/completions";
+    const instruction = `你是一位严谨的考研英语手写答题卡转录与卷面阅卷专家。请查看这张手写英文作文照片，并严格按以下两段标记返回（不要输出多余开场白或 Markdown 代码块）：
+
+===TRANSCRIPT===
+100% 逐字原样抄录图片中的英文正文与书信格式（保留段落换行、称呼与落款）。
+硬性要求：
+- 严禁自动纠正任何拼写错误、语法错误、大小写错误或标点错误！学生写错就按错的原样抄出。
+- 划掉涂改的词不要抄入。
+- 实在无法辨认的词或字母标注为 [?]。
+
+===HANDWRITING===
+模拟考研机读扫描阅卷老师，用简洁中文在3行内给出：
+1. 卷面等级（优秀 / 良好 / 一般 / 较潦草）与印象分影响（+1分 / 0分 / -1~2分）
+2. 主要问题（如连笔、涂改、行距过密、大小写不清、字母占格等）
+3. 1条可立即执行的考场书写提分建议`;
+
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + vcfg.apiKey },
+      body: JSON.stringify({
+        model: vcfg.model,
+        messages: [
+          {
+            role: "user",
+            content: [
+              { type: "text", text: instruction },
+              { type: "image_url", image_url: { url: imgItem.dataUrl } }
+            ]
+          }
+        ],
+        temperature: 0.1
+      })
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error((j.error && j.error.message) || `HTTP ${r.status}`);
+    const raw = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+    let transcript = "";
+    let hwNote = "";
+    const mT = raw.match(/===TRANSCRIPT===\s*([\s\S]*?)(?====HANDWRITING===|$)/i);
+    const mH = raw.match(/===HANDWRITING===\s*([\s\S]*)$/i);
+    if (mT) transcript = mT[1].trim();
+    else transcript = raw.trim();
+    if (mH) hwNote = mH[1].trim();
+    if (!transcript) throw new Error("未识别到有效手写英文内容，请确保照片清晰、光线充足");
+    draft[field] = transcript;
+    if (hwNote) draft.aiGrades[hwKey] = hwNote;
+    saveState();
+    renderExamHall();
+    toast("✅ 识字与卷面评价完成！" + (autoGrade ? " 正在继续五档精批…" : " 请核对 [?] 处后点击五档精批"));
+    if (autoGrade) {
+      await runAiGrade(field);
+    }
+  } catch (e) {
+    const errMsg = formatVisionError(e.message);
+    if (statusEl) { statusEl.classList.remove("hidden"); statusEl.textContent = "❌ 识字失败：" + errMsg; }
+    toast("识字失败（" + btnLabel + "）：" + errMsg);
+  }
+};
+
+window.runPromptImgDescribe = async function() {
+  const imgItem = examImgCache[curExamHallId + ":writeBPrompt"];
+  if (!imgItem || !imgItem.dataUrl) { toast("请先上传原题图画/图表图片"); return; }
+  const vcfg = getVisionConfig();
+  if (!vcfg.apiKey) {
+    document.getElementById("examAiCfgBox").classList.remove("hidden");
+    renderAiCfgBox();
+    toast("请先在「⚙️ AI批改设置 → ② 视觉识字模型」填写支持看图的 API Key");
+    return;
+  }
+  const statusEl = document.getElementById("ocr-status-writeBPrompt");
+  if (statusEl) { statusEl.classList.remove("hidden"); statusEl.textContent = "⏳ 正在识别图画/图表要点…"; }
+  try {
+    const url = vcfg.baseUrl.replace(/\/$/, "") + "/chat/completions";
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + vcfg.apiKey },
+      body: JSON.stringify({
+        model: vcfg.model,
+        messages: [
+          {
+            role: "user",
+            content: [
+              { type: "text", text: "请用2–4句简洁中文客观描述这张考研英语大作文题目图片的核心内容：若是图画/漫画，写清画面主体、动作、神态对比和图中配文；若是图表，写清图表类型、年份、对象及关键数值/趋势。仅输出描述本身，不要分析作文写法。" },
+              { type: "image_url", image_url: { url: imgItem.dataUrl } }
+            ]
+          }
+        ],
+        temperature: 0.1
+      })
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error((j.error && j.error.message) || `HTTP ${r.status}`);
+    const desc = ((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "").trim();
+    if (!desc) throw new Error("未识别到有效描述");
+    const draft = getExamDraft(curExamHallId);
+    draft.writeBHint = desc;
+    saveState();
+    renderExamHall();
+    toast("✅ 已自动填入图画/图表要点！");
+  } catch (e) {
+    const errMsg = formatVisionError(e.message);
+    if (statusEl) { statusEl.classList.remove("hidden"); statusEl.textContent = "❌ 识别失败：" + errMsg; }
+    toast("识别失败：" + errMsg);
   }
 };
 
@@ -3604,22 +4017,205 @@ function renderTranslationSection(paper, draft) {
   </div>`;
 }
 
+const WRITING_TEMPLATES = {
+  partA: [
+    {
+      name: "建议信",
+      body: `Dear [称呼 / Sir or Madam],\n\n  I am writing this letter to share some constructive suggestions regarding [主题/活动名称]. Knowing that [背景信息], I believe the following proposals may be of practical help.\n\n  First and foremost, it would be advisable to [建议一], which can effectively [预期好处一]. Moreover, I strongly recommend that [建议二], so that [预期好处二]. Finally, if possible, [建议三] would also make a noticeable difference.\n\n  I sincerely hope these suggestions will be taken into consideration. Should you need any further details, please feel free to contact me.\n\nYours sincerely,\nLi Ming`,
+      phrases: `高频替换句：\n• 引出建议：In order to further improve..., I would like to propose that...\n• 补充理由：This not only helps ..., but also enhances ...\n• 客气收尾：I am looking forward to your favorable reply at your earliest convenience.`
+    },
+    {
+      name: "道歉信",
+      body: `Dear [称呼],\n\n  I am writing to offer my sincerest apologies for [道歉事由], which may have caused you considerable inconvenience. Please allow me to explain the situation briefly.\n\n  The primary reason for this unexpected issue is that [客观原因]. I feel deeply sorry for failing to [未履行的承诺/安排]. To make up for this mistake, I would like to [补救措施一], and if it is convenient for you, we could [补救措施二].\n\n  Once again, please accept my heartfelt apology. I truly appreciate your understanding and patience, and I look forward to hearing from you soon.\n\nYours sincerely,\nLi Ming`,
+      phrases: `高频替换句：\n• 表达愧疚：I owe you a big apology for having missed/delayed...\n• 承诺改进：I assure you that such an incident will never happen again.\n• 协商时间：Please let me know whether [新时间] suits your schedule.`
+    },
+    {
+      name: "邀请信",
+      body: `Dear [称呼],\n\n  On behalf of [组织/个人身份], I am writing to extend a cordial invitation to you to attend [活动名称], which is scheduled to be held at [地点] from [开始时间] to [结束时间] on [日期].\n\n  The primary purpose of this event is to [活动目的]. Highlights of the agenda include [环节一], followed by [环节二]. Given your profound expertise and enthusiasm in [相关领域], your presence would undoubtedly add great luster to the occasion.\n\n  We would be deeply honored if you could accept this invitation. Please confirm your attendance by [截止日期] so that we can make proper arrangements.\n\nYours sincerely,\nLi Ming`,
+      phrases: `高频替换句：\n• 交代细节：The event will kick off with ..., culminating in ...\n• 发出期盼：It would be a great privilege to have you with us.\n• 附加说明：Should you have any special requirements, please do not hesitate to inform us.`
+    },
+    {
+      name: "感谢/推荐信",
+      body: `Dear [称呼],\n\n  I am writing this letter to express my sincere gratitude for [感谢事由] / to recommend [推荐对象] with great enthusiasm.\n\n  [感谢信] During my [经历], your generous guidance and unwavering support helped me overcome numerous obstacles, especially when [具体事例].\n  [推荐信] What makes [推荐对象] stand out is [核心亮点一]. Better still, [核心亮点二], which perfectly suits [对方需求].\n\n  Words fail to convey my deep appreciation / I am confident that [推荐对象] will exceed your expectations. I wish you all the best and look forward to staying in touch.\n\nYours sincerely,\nLi Ming`,
+      phrases: `高频替换句：\n• 感谢升级：I am deeply indebted to you for your timely assistance.\n• 推荐升级：Among all the options available, ... deserves top priority for ...\n• 结语：Your kindness/consideration will always be warmly remembered.`
+    },
+    {
+      name: "通知/告示",
+      body: `Notice\n                                        [日期，如 December 26, 2026]\n\n  To enrich campus life and foster students' [目的关键词], [主办单位] is scheduled to hold [活动名称] at [地点] from [开始时间] to [结束时间] on [日期].\n\n  The event is open to all [参与对象]. Participants are expected to [主要内容/要求一]. Furthermore, those who intend to take part should sign up at [报名地点/邮箱] no later than [截止日期].\n\n  Everyone is warmly welcome to join us and make this event a great success. For further information, please contact [联系方式].\n\n                                        [主办单位，如 The Student Union]`,
+      phrases: `注意（Notice 格式红线）：\n• 标题 Notice 居中；日期右上角或右下角（勿写 Dear / Yours sincerely）。\n• 落款必须是发布单位，绝不可写个人署名 Li Ming。\n• 高频句：Applicants are kindly requested to submit ... prior to [日期].`
+    }
+  ],
+  partB_en1: [
+    {
+      name: "正面品质/文化",
+      body: `  As is vividly depicted in the cartoon, [客观描述画面主体、动作与神态]. Underneath the picture lies a thought-provoking caption reading "[引用图中文字/标题]".\n\n  Simple as the drawing appears, its symbolic meaning is profound: it highlights the enduring value of [核心品质/文化主题，如 perseverance / cultural heritage / cooperation]. First and foremost, [核心主题] serves as the cornerstone of personal growth, enabling individuals to [个人层面作用，如 navigate uncertainties and unlock their full potential]. Furthermore, on a broader societal level, when [核心主题] is widely cherished, it not only fosters [社会积极影响一], but also lays a solid foundation for [社会积极影响二]. A compelling case in point is [简短例证：当代事例或普遍现象].\n\n  Accordingly, it is imperative that we embrace [核心主题] with sustained commitment. On the one hand, individuals should cultivate [具体行动一] in daily life. On the other hand, schools and communities ought to create an encouraging environment through [具体行动二]. Only in this way can we transform this valuable virtue into tangible progress.`,
+      phrases: `英一高分替换句：\n• 图画描述：What immediately catches the eye is ..., creating a striking contrast with ...\n• 寓意引申：The illustrator intends to remind us that ... rather than ...\n• 结尾升华：Echoing the timeless message of the drawing, we should spare no effort to ...`
+    },
+    {
+      name: "负面现象/社会问题",
+      body: `  As is humorously yet incisively illustrated in the cartoon, [客观描述画面中的反常/讽刺现象]. The caption beneath it reads "[图中文字]", sharpening the satirical tone of the scene.\n\n  Clearly, the artist aims to draw public attention to a pressing issue in contemporary society: [负面现象，如 over-reliance on digital devices / lack of genuine communication]. Several factors contribute to this unsettling trend. To begin with, the rapid pace of modern life and [外部诱因一] often drive people to seek [短视行为]. Worse still, [内部/观念诱因二] further aggravates the problem, leaving [受害群体或不良后果] increasingly vulnerable. Left unchecked, this tendency will inevitably erode [长期危害一] and undermine [长期危害二].\n\n  Therefore, concerted efforts must be mobilized to reverse this trend. First, the public should raise awareness and exercise [自我约束/理性行动]. Meanwhile, relevant authorities and educators need to [制度/引导措施] to cultivate healthier habits. Only through collective responsibility can we build a more balanced and harmonious future.`,
+      phrases: `英一高分替换句：\n• 讽刺转折：Irony arises from the stark contrast between ... and ...\n• 归因句型：This troubling phenomenon can largely be attributed to two intertwined forces.\n• 危害递进：Not only does it dampen ..., but it also poses a hidden threat to ...`
+    },
+    {
+      name: "双面辩证/平衡选择",
+      body: `  Portrayed vividly in the drawing is a thought-provoking scene: [描述图中对比/分歧/两种选择]. Accompanied by the caption "[图中文字]", the picture invites us to reflect on how to strike a wise balance between [概念A] and [概念B].\n\n  Admittedly, [概念A] brings undeniable benefits, as it allows us to [A的优势]. Nevertheless, placing excessive emphasis on [概念A] at the expense of [概念B] may prove counterproductive, resulting in [失衡后果]. Conversely, [概念B] provides the essential [B的核心价值，如 depth / warmth / resilience] that [概念A] alone can hardly offer. In essence, the two are not mutually exclusive rivals, but complementary pillars that reinforce each other.\n\n  From my perspective, a rational approach calls for integrating [概念A] with [概念B] rather than swinging to either extreme. While taking full advantage of [概念A], we should never lose sight of [概念B]. Only by maintaining such equilibrium can we achieve sustainable growth in an ever-changing world.`,
+      phrases: `英一高分替换句：\n• 对比引入：Caught in a dilemma between ... and ..., the figure embodies a common choice facing us today.\n• 辩证衔接：While acknowledging the merits of ..., we must guard against the pitfall of ...\n• 平衡结论：True wisdom lies in harnessing A as a tool while anchoring ourselves in B.`
+    }
+  ],
+  partB_en2: [
+    {
+      name: "动态趋势图",
+      body: `  The [bar/line] chart clearly illustrates the remarkable changes in [统计主题] from [起始年份] to [结束年份]. As is shown in the data, [对象A] experienced a steady upward trend, rising sharply from [数值1] in [年份1] to [数值2] in [年份2]. By contrast, [对象B] [描述变化，如 declined slightly / remained relatively stable] during the same period.\n\n  What lies behind these noticeable shifts? Two primary reasons merit our attention. First and foremost, [核心原因一：经济/政策/收入], which greatly boosted [直接结果]. Furthermore, the transformation of public attitudes and [原因二：科技/需求] also played an indispensable role in accelerating this trend.\n\n  Judging from the current trajectory, it is reasonable to predict that this trend will continue in the coming years. Therefore, [相关主体] should seize this opportunity while addressing potential challenges rationally.`,
+      phrases: `英二高频数据句：\n• 上升：surged / climbed steadily / witnessed a twofold increase from ... to ...\n• 下降：dropped noticeably / fell from ... to ... / shrank by X%\n• 波动/平稳：fluctuated mildly around ... / leveled off at ...`
+    },
+    {
+      name: "静态对比图",
+      body: `  The [pie/bar/table] chart depicts the distribution of [调查主题] among [调查对象]. Clearly, [占比最高项] accounts for the largest proportion at [百分比A], followed closely by [第二项] at [百分比B]. Meanwhile, [第三项] and [其余项] make up [百分比C] and [百分比D], respectively.\n\n  Several factors help explain this distinctive pattern. Above all, [最高项] dominates primarily because [原因一：实用性/性价比/需求]. In addition, [第二项] appeals to a considerable share of respondents owing to [原因二：偏好/便利].\n\n  In conclusion, the data vividly mirror the diverse priorities of [调查对象]. Understanding these differences enables [相关方面] to make more informed decisions and better meet evolving needs.`,
+      phrases: `英二高频占比句：\n• 占比：accounted for / constituted / made up X% of the total.\n• 对比：roughly twice as high as ... / outpaced ... by a wide margin.\n• 收尾：These figures offer valuable insights into ...`
+    }
+  ]
+};
+
+const tplUiState = { openA: false, openB: false, idxA: 0, idxB_en1: 0, idxB_en2: 0 };
+
+function getTplList(part, isEN1) {
+  if (part === "A") return WRITING_TEMPLATES.partA;
+  return isEN1 ? WRITING_TEMPLATES.partB_en1 : WRITING_TEMPLATES.partB_en2;
+}
+function getTplIdxKey(part, isEN1) {
+  return part === "A" ? "idxA" : (isEN1 ? "idxB_en1" : "idxB_en2");
+}
+window.toggleWritingTpl = function(part) {
+  if (part === "A") tplUiState.openA = !tplUiState.openA;
+  else tplUiState.openB = !tplUiState.openB;
+  renderExamHall();
+};
+window.selectWritingTpl = function(part, idx) {
+  const pack = EXAM_CACHE[curExamHallId];
+  const isEN1 = pack && pack.meta && pack.meta.exam === "en1";
+  tplUiState[getTplIdxKey(part, isEN1)] = idx;
+  renderExamHall();
+};
+window.copyWritingTpl = function(part, idx) {
+  const pack = EXAM_CACHE[curExamHallId];
+  const isEN1 = pack && pack.meta && pack.meta.exam === "en1";
+  const tpl = getTplList(part, isEN1)[idx];
+  if (!tpl) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(tpl.body).then(() => toast("已复制「" + tpl.name + "」模板骨架！")).catch(() => toast("复制失败，请手动选中复制"));
+  } else {
+    toast("当前浏览器不支持自动复制，请手动选中复制");
+  }
+};
+window.insertWritingTpl = function(part, idx) {
+  const pack = EXAM_CACHE[curExamHallId];
+  const isEN1 = pack && pack.meta && pack.meta.exam === "en1";
+  const tpl = getTplList(part, isEN1)[idx];
+  if (!tpl) return;
+  const field = part === "A" ? "writeA" : "writeB";
+  const draft = getExamDraft(curExamHallId);
+  const existing = String(draft[field] || "").trim();
+  if (existing) {
+    if (!confirm("作答框已有内容，是否在末尾追加「" + tpl.name + "」骨架？")) return;
+    draft[field] = existing + "\n\n" + tpl.body;
+  } else {
+    draft[field] = tpl.body;
+  }
+  saveState();
+  renderExamHall();
+  toast("已插入「" + tpl.name + "」骨架，请替换方括号 [ ] 内容！");
+};
+
+function renderWritingTplPanel(part, isEN1) {
+  const isOpen = part === "A" ? tplUiState.openA : tplUiState.openB;
+  if (!isOpen) return "";
+  const list = getTplList(part, isEN1);
+  const curIdx = Math.min(tplUiState[getTplIdxKey(part, isEN1)] || 0, list.length - 1);
+  const cur = list[curIdx];
+  const tabs = list.map((t, i) => `<button type="button" class="tpl-tab-btn ${i === curIdx ? "active" : ""}" onclick="selectWritingTpl('${part}', ${i})">${esc(t.name)}</button>`).join("");
+  return `
+    <div class="tpl-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <div style="font-size:12.5px;font-weight:700;color:var(--primary);">📚 ${part === "A" ? "小作文 5 类功能骨架" : (isEN1 ? "英语一大作文 3 类半开放骨架" : "英语二大作文 2 类图表骨架")}（替换 [ ] 避开雷同压档）</div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="icon-btn" style="padding:3px 8px;font-size:12px;" onclick="copyWritingTpl('${part}', ${curIdx})">📋 复制骨架</button>
+          <button type="button" class="icon-btn" style="padding:3px 8px;font-size:12px;" onclick="insertWritingTpl('${part}', ${curIdx})">✍️ 插入到作答框</button>
+        </div>
+      </div>
+      <div class="tpl-tabs">${tabs}</div>
+      <div class="tpl-box">${esc(cur.body)}</div>
+      <div class="tpl-phrases">${esc(cur.phrases)}</div>
+    </div>
+  `;
+}
+
+function renderWritingPhotoPreview(slot, field, label) {
+  const item = examImgCache[curExamHallId + ":" + slot];
+  if (!item || !item.dataUrl) return "";
+  if (slot === "writeBPrompt") {
+    return `
+      <div class="photo-preview-row">
+        <img class="photo-thumb" src="${item.dataUrl}" alt="原题图画/图表预览">
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px;">
+          <div style="font-size:12px;color:var(--muted);">已载入原题图片（约 ${item.kb} KB，仅当前页面内存保存）</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);font-size:12px;" onclick="runPromptImgDescribe()">🔍 AI识别图画要点填入</button>
+            <button type="button" class="icon-btn" style="font-size:12px;" onclick="clearEssayPhoto('writeBPrompt')">✕ 清除</button>
+          </div>
+          <div id="ocr-status-writeBPrompt" class="hidden" style="font-size:12px;color:var(--warn);"></div>
+        </div>
+      </div>`;
+  }
+  return `
+    <div class="photo-preview-row">
+      <img class="photo-thumb" src="${item.dataUrl}" alt="${esc(label)}预览">
+      <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px;">
+        <div style="font-size:12px;color:var(--muted);">已载入${esc(label)}（约 ${item.kb} KB，仅当前页面内存保存）</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="icon-btn" style="font-size:12px;" onclick="runHandwritingOcr('${field}', false)">🔍 识字填入并评卷面</button>
+          <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);font-size:12px;" onclick="runHandwritingOcr('${field}', true)">🚀 识字并直接五档精批</button>
+          <button type="button" class="icon-btn" style="font-size:12px;" onclick="clearEssayPhoto('${slot}')">✕ 清除</button>
+        </div>
+        <div id="ocr-status-${field}" class="hidden" style="font-size:12px;color:var(--warn);"></div>
+      </div>
+    </div>`;
+}
+
 function renderWritingSection(pack, paper, draft) {
   const w = paper.writing;
+  const isEN1 = pack.meta.exam === "en1";
   const pgNum = (w.partB && w.partB.pdf_page) || 14;
   const pdfLink = IS_ONLINE_SITE ? `<a class="icon-btn" href="${esc(pack.meta.pdf_path)}#page=${pgNum}" target="_blank" rel="noopener">🖼️ 查看原卷图画/图表 (PDF 第${pgNum}页) ↗</a>` : `<span style="font-size:12px;color:var(--muted);">图画/图表见同目录真题 PDF 第${pgNum}页</span>`;
   const fbA = draft.aiGrades?.writeA || "";
   const fbB = draft.aiGrades?.writeB || "";
+  const hwA = draft.aiGrades?.handwritingA || "";
+  const hwB = draft.aiGrades?.handwritingB || "";
+  const wcA = countEngWords(draft.writeA);
+  const wcB = countEngWords(draft.writeB);
+  const minWB = isEN1 ? 160 : 150;
+  const wcACls = wcA >= 100 ? "wc-badge-ok" : (wcA > 0 ? "wc-badge-warn" : "");
+  const wcBCls = wcB >= minWB ? "wc-badge-ok" : (wcB > 0 ? "wc-badge-warn" : "");
+
   const partAHtml = (w.partA && w.partA.directions) ? `
     <div class="card">
       <div class="toolbar">
         <h3 style="margin:0;">Part A · 小作文（第 ${w.partA.num} 题 · 10分）</h3>
-        <span style="font-size:12.5px;color:var(--muted);">已写 <strong id="wc-writeA">${countEngWords(draft.writeA)}</strong> 词 / 建议 ${w.partA.target_words} 词</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="icon-btn" style="padding:3px 9px;font-size:12px;" onclick="toggleWritingTpl('A')">${tplUiState.openA ? "▲ 收起模板库" : "📚 高分模板库"}</button>
+          <span style="font-size:12.5px;color:var(--muted);">已写 <strong id="wc-writeA" class="${wcACls}">${wcA}</strong> 词 / 建议 ${w.partA.target_words} 词</span>
+        </div>
       </div>
       <div style="font-size:13.5px;color:var(--muted);margin-bottom:9px;">${esc(w.partA.directions)}</div>
-      <textarea class="exam-ta" placeholder="在此输入你的小作文英文正文..." oninput="saveExamDraftText('writeA', this.value)">${esc(draft.writeA || "")}</textarea>
+      ${renderWritingTplPanel("A", isEN1)}
+      <div class="photo-bar">
+        <label class="icon-btn" style="cursor:pointer;font-size:12.5px;">📷 拍照/上传手写小作文<input type="file" accept="image/*" style="display:none;" onchange="handleEssayPhoto('writeA', this)"></label>
+        <span style="font-size:11.5px;color:var(--muted);">保留原始拼写错误转录 + 扫描卷面印象分评估</span>
+      </div>
+      ${renderWritingPhotoPreview("writeA", "writeA", "手写小作文照片")}
+      ${hwA ? `<div class="handwriting-box"><strong>🖋️ 卷面书写印象评价：</strong>\n${esc(hwA)}</div>` : ""}
+      <textarea class="exam-ta" placeholder="在此输入你的小作文英文正文（或上方拍照识字自动填入）..." oninput="saveExamDraftText('writeA', this.value)">${esc(draft.writeA || "")}</textarea>
       <div style="margin-top:8px;">
-        <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="runAiGrade('writeA')">🤖 AI 批改小作文（估分/纠错/思路）</button>
+        <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="runAiGrade('writeA')">🤖 AI 五档精批（估分/纠错/升格/范文）</button>
       </div>
       <div id="ai-fb-writeA" class="ai-feedback-box ${fbA ? "" : "hidden"}">${esc(fbA)}</div>
     </div>` : "";
@@ -3627,14 +4223,26 @@ function renderWritingSection(pack, paper, draft) {
     ${partAHtml}
     <div class="card">
       <div class="toolbar">
-        <h3 style="margin:0;">Part B · 大作文（第 ${w.partB.num} 题 · ${pack.meta.exam === "en1" ? 20 : 15}分）</h3>
-        <span style="font-size:12.5px;color:var(--muted);">已写 <strong id="wc-writeB">${countEngWords(draft.writeB)}</strong> 词 / 建议 ${w.partB.target_words} 词</span>
+        <h3 style="margin:0;">Part B · 大作文（第 ${w.partB.num} 题 · ${isEN1 ? 20 : 15}分）</h3>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="icon-btn" style="padding:3px 9px;font-size:12px;" onclick="toggleWritingTpl('B')">${tplUiState.openB ? "▲ 收起模板库" : "📚 高分模板库"}</button>
+          <span style="font-size:12.5px;color:var(--muted);">已写 <strong id="wc-writeB" class="${wcBCls}">${wcB}</strong> 词 / 建议 ${w.partB.target_words} 词</span>
+        </div>
       </div>
       <div style="font-size:13.5px;color:var(--muted);margin-bottom:8px;">${esc(w.partB.directions)}</div>
       <div style="margin-bottom:9px;">${pdfLink}</div>
-      <textarea class="exam-ta" style="min-height:210px;" placeholder="在此输入你的大作文英文正文..." oninput="saveExamDraftText('writeB', this.value)">${esc(draft.writeB || "")}</textarea>
+      ${renderWritingTplPanel("B", isEN1)}
+      <div class="photo-bar">
+        <label class="icon-btn" style="cursor:pointer;font-size:12.5px;">📷 拍照/上传手写大作文<input type="file" accept="image/*" style="display:none;" onchange="handleEssayPhoto('writeB', this)"></label>
+        <label class="icon-btn" style="cursor:pointer;font-size:12.5px;">🖼️ 上传原题图画/图表<input type="file" accept="image/*" style="display:none;" onchange="handleEssayPhoto('writeBPrompt', this)"></label>
+      </div>
+      ${renderWritingPhotoPreview("writeBPrompt", "writeBPrompt", "原题图画/图表")}
+      ${renderWritingPhotoPreview("writeB", "writeB", "手写大作文照片")}
+      ${hwB ? `<div class="handwriting-box"><strong>🖋️ 卷面书写印象评价：</strong>\n${esc(hwB)}</div>` : ""}
+      <input type="text" class="write-hint-inp" placeholder="🖼️ 图画/图表要点补充（选填，可手动填1–2句或上方上传原题图自动识别，帮 AI 精准判跑题）" value="${esc(draft.writeBHint || "")}" oninput="saveExamDraftText('writeBHint', this.value)">
+      <textarea class="exam-ta" style="min-height:210px;" placeholder="在此输入你的大作文英文正文（或上方拍照识字自动填入）..." oninput="saveExamDraftText('writeB', this.value)">${esc(draft.writeB || "")}</textarea>
       <div style="margin-top:8px;">
-        <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="runAiGrade('writeB')">🤖 AI 批改大作文（五档估分/纠错/升格/思路）</button>
+        <button type="button" class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="runAiGrade('writeB')">🤖 AI 五档精批（估分/纠错/升格/范文）</button>
       </div>
       <div id="ai-fb-writeB" class="ai-feedback-box ${fbB ? "" : "hidden"}">${esc(fbB)}</div>
     </div>
@@ -3821,6 +4429,7 @@ function mergeRemotePayload(obj) {
       });
       if (String(inc.writeA || "").trim()) cur.writeA = inc.writeA;
       if (String(inc.writeB || "").trim()) cur.writeB = inc.writeB;
+      if (String(inc.writeBHint || "").trim()) cur.writeBHint = inc.writeBHint;
       if (inc.submitted) cur.submitted = true;
     });
   }
